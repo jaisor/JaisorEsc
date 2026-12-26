@@ -74,6 +74,8 @@ Copper loss at 50 A: 6.5 W with 2 oz inner layers, 8.9 W with 1 oz. The current 
 
 ## README images
 
+`docs/images/wiring-quad.svg` (example quadcopter wiring) is written by `node tools/make-wiring-diagram.js`. Its ESC drawing copies the board's pad positions, so update it if BAT, motor, SIG or G pads move.
+
 Render from a scratch copy, because `add-render-models.py` changes the board file it's given. It adds stand-in bodies for the MOSFETs and the shunt.
 
 ```sh
