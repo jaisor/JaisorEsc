@@ -2,7 +2,7 @@
 
 Single-motor ESC for FPV drones: 3–6S, designed for 50 A, running [AM32](https://github.com/am32-firmware/AM32) firmware. It's an individual ESC, one per arm, not a 4-in-1. 25 × 15 mm, with large solder pads for the battery and motor wires.
 
-> **Status: v0.2 is a design only. No board has been built or tested yet.** The current and heat figures below are calculated, not measured.
+> **Status: v0.1, still in design. No board has been built or tested yet.** The current and heat figures below are calculated, not measured.
 
 ![JaisorEsc](docs/images/pcb-iso.png)
 
@@ -22,7 +22,7 @@ Single-motor ESC for FPV drones: 3–6S, designed for 50 A, running [AM32](https
 | BEC | None. The board makes 10 V and 3.3 V for itself only |
 | Board | 25 × 15 mm, 6 layers, 1.6 mm, 2 oz copper, parts on both sides |
 
-**Low noise:** six 10 µF 50 V X7R capacitors sit next to the MOSFETs, with a snubber on each phase, a 26 V surge clamp on the supply and unbroken ground planes under the power stage. Two external 470 µF 35 V low-impedance capacitors are part of the design, not optional.
+**Low noise:** six 10 µF 50 V X7R capacitors sit next to the MOSFETs, with a snubber on each phase, a 26 V surge clamp on the supply and unbroken ground planes under the power stage. A low-ESR capacitor on the battery leads is required too; see [Wiring](#wiring).
 
 **Heat at 50 A (calculated):** about 6.5 W in the copper and about 16 W in total, before switching losses.
 
@@ -36,10 +36,16 @@ Top side, with the battery pads on the left:
 |---|---|---|
 | **BAT +** | left, upper, marked + | 4.2 × 6.7 mm |
 | **BAT −** | left, lower, marked − | 4.2 × 6.7 mm |
-| **Capacitors − and +** | bottom edge, middle: − on the left, + on the right | 2.6 × 2.6 mm |
 | **Motor** | right, three pads, on both sides of the board | 3.7 × 4.3 mm |
 
-Solder the two 470 µF capacitors (Panasonic EEU-FR1V471) in parallel to the capacitor pads, with the shortest leads you can manage. The three motor wires can go in any order; swap any two to reverse the motor.
+**Capacitor (required):** solder a low-ESR electrolytic capacitor across the battery leads, right at the ESC's BAT + and BAT − pads.
+
+- Use 1000 µF 35 V, or two 470 µF 35 V in parallel, such as Panasonic EEU-FR1V471. On 6S, don't go below 35 V.
+- The stripe on the can marks −. A capacitor fitted backwards can burst.
+- Keep its leads as short as you can, ideally under 10 mm. Fit it at the ESC end, not at the battery: it absorbs the voltage spikes that the battery wires cause.
+- Insulate the leads and secure the can with heat-shrink, glue or a zip tie.
+
+The three motor wires can go in any order; swap any two to reverse the motor.
 
 ![Bottom](docs/images/pcb-bottom.png)
 
@@ -50,19 +56,24 @@ Bottom side, seen from below:
 | **SIG** | top right corner | DShot signal from the flight controller |
 | **G** | below SIG | Signal ground |
 
-The four small square pads are for programming:
+Everything needed for programming is on this side, so a pogo-pin jig can reach it all from below. Positions are pad centres in mm, seen from the top: X from the battery end, Y from the long edge on the BAT − side.
 
-| Pad | Signal | Where |
-|---|---|---|
-| TP1 | SWDIO | middle, lower of the close pair |
-| TP2 | SWCLK | middle, upper of the close pair |
-| TP3 | Reset | middle, near the top edge |
-| TP4 | 3.3 V | next to the SIG label |
+| Pad | Signal | X | Y | Size | Where, seen from below |
+|---|---|---|---|---|---|
+| TP1 | SWDIO | 12.85 | 4.80 | 0.9 × 0.9 | middle, lower of the vertical pair |
+| TP2 | SWCLK | 12.85 | 6.90 | 0.9 × 0.9 | middle, upper of the vertical pair |
+| TP3 | Reset | 12.70 | 13.40 | 0.9 × 0.9 | top edge, left of the + |
+| TP4 | 3.3 V, for checking only | 3.85 | 13.20 | 0.9 × 0.9 | next to the SIG label |
+| TP5 | Battery +, for programming only | 10.70 | 13.55 | 1.4 × 1.9 | top edge, right of the + |
+| SIG | DShot signal | 1.25 | 13.50 | 1.5 × 1.9 | top right corner |
+| G | Ground | 1.25 | 11.25 | 1.5 × 1.9 | below SIG |
+
+**For a jig:** pins are at least 2 mm apart, so standard P75 pogo pins fit. Leave room for parts up to about 2 mm tall on this side. Key the pocket or mark it clearly: a board put in backwards doesn't short the supply, but can put battery voltage on the programmer. Limit the supply to 200 mA. TP5 is behind the current shunt and is not for running a motor.
 
 ## First power-up
 
 1. Check for a short between BAT + and BAT −.
-2. Power the battery pads from a bench supply at about 12 V, limited to 100–200 mA, with no motor connected.
+2. Power the battery pads, or TP5 and G, from a bench supply at about 12 V, limited to 100–200 mA, with no motor connected.
 3. Check for 3.3 V on TP4, then program the board as below.
 
 ## Programming
@@ -78,10 +89,10 @@ You need:
 
 **Bootloader, once per board:**
 
-1. Solder thin wires on the bottom side: TP1 to SWDIO, TP2 to SWCLK and G to GND. Leave the programmer's 3.3 V and 5 V outputs disconnected.
-2. Power the battery pads as in the first power-up, with no motor connected.
+1. Use a jig, or solder thin wires on the bottom side: TP1 to SWDIO, TP2 to SWCLK and G to GND. Leave the programmer's 3.3 V and 5 V outputs disconnected.
+2. Power the board as in the first power-up, with no motor connected.
 3. In the AT-Link software, choose AT32F421 and connect. If it reports read protection, disable it, which erases the chip. If it won't connect, hold TP3 to G and release it as you click connect.
-4. Add the bootloader file, flash it and wait for the verify message. Power off and remove the wires.
+4. Add the bootloader file, flash it and wait for the verify message. Power off before removing the board or wires.
 
 **Firmware, and later updates:**
 
@@ -110,7 +121,7 @@ The design rules and part numbers are chosen for JLCPCB. The fab package isn't t
 | Panel separation | Mouse bites, not V-cut: copper runs to 0.25 mm from the edge |
 | Assembly | Both sides, with 0201 parts |
 
-Before approving an order, check the direction of the chips, MOSFETs and both diodes in the assembler's preview. The parts on the board came to about $20 per ESC on 2026-12-25, without the board, assembly or the two external capacitors.
+Before approving an order, check the direction of the chips, MOSFETs and both diodes in the assembler's preview. The parts on the board came to about $20 per ESC on 2026-12-25, without the board, assembly or the external capacitor.
 
 In the images, generic models stand in for the MOSFETs and the shunt.
 

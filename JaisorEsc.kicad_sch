@@ -6,8 +6,8 @@
 	(paper "A3")
 	(title_block
 		(title "JaisorEsc - single-motor AM32 ESC, 3-6S, 50 A")
-		(date "2026-12-25")
-		(rev "0.2")
+		(date "2026-12-26")
+		(rev "0.1")
 		(company "JaisorGadgets")
 		(comment 1 "Unbuilt draft: review and bench-test before use")
 	)
@@ -3254,12 +3254,6 @@
 		(uuid "0594e40e-6b08-4a56-bc04-c56c9fb5939c")
 	)
 	(junction
-		(at 144.78 27.94)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "41ab6e2a-1dcb-4bc1-9027-524d222ae877")
-	)
-	(junction
 		(at 309.88 38.1)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -3542,22 +3536,16 @@
 		(uuid "22fc4b14-4991-407c-8bdb-9ae19035f585")
 	)
 	(junction
-		(at 66.04 27.94)
+		(at 91.44 27.94)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "ea6b8f74-70c0-4742-83cc-3e00b63b57cb")
+		(uuid "eb428535-dfd9-42f3-860b-d8e7094dbc1f")
 	)
 	(junction
-		(at 88.9 27.94)
+		(at 43.18 27.94)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "fccf7515-6a85-488a-aeed-277f110cca7e")
-	)
-	(junction
-		(at 111.76 27.94)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "7da688d2-ad7a-4357-9214-d6b5824a566d")
+		(uuid "1993d4ab-b781-4f5b-aa29-ac263d7b42eb")
 	)
 	(no_connect
 		(at 302.26 96.52)
@@ -3602,34 +3590,14 @@
 		(uuid "6e6772b1-2ce8-454c-bf84-a9520905846b")
 	)
 	(wire
-		(pts (xy 25.4 27.94) (xy 40.64 27.94))
+		(pts (xy 25.4 27.94) (xy 66.04 27.94))
 		(stroke (width 0) (type default))
-		(uuid "fc97c256-c6e5-41c6-9578-717752178fa0")
+		(uuid "09bf934c-11c3-4fa4-ae2a-f6f6efb52809")
 	)
 	(wire
-		(pts (xy 144.78 27.94) (xy 144.78 38.1))
+		(pts (xy 73.66 27.94) (xy 190.5 27.94))
 		(stroke (width 0) (type default))
-		(uuid "c3f014c0-d84b-4f26-87fa-794a4497480d")
-	)
-	(wire
-		(pts (xy 144.78 38.1) (xy 149.86 38.1))
-		(stroke (width 0) (type default))
-		(uuid "cc1e644b-a9f5-49cd-b5ab-021f5671154c")
-	)
-	(wire
-		(pts (xy 149.86 48.26) (xy 144.78 48.26))
-		(stroke (width 0) (type default))
-		(uuid "14bf41ab-0fcb-443e-a7e7-631bf675268e")
-	)
-	(wire
-		(pts (xy 144.78 48.26) (xy 144.78 50.8))
-		(stroke (width 0) (type default))
-		(uuid "47ce109d-acfb-4262-8d87-d3c3dcb03b80")
-	)
-	(wire
-		(pts (xy 48.26 27.94) (xy 190.5 27.94))
-		(stroke (width 0) (type default))
-		(uuid "40f29349-d2ac-4500-ab84-9b7b18046ec0")
+		(uuid "765073ca-7a1b-4276-bbf4-6d4293094f4f")
 	)
 	(wire
 		(pts (xy 271.78 35.56) (xy 261.62 35.56))
@@ -4162,6 +4130,11 @@
 		(uuid "00146673-f0df-4dd1-8166-d7f2d00389a0")
 	)
 	(wire
+		(pts (xy 386.08 165.1) (xy 386.08 170.18))
+		(stroke (width 0) (type default))
+		(uuid "2676c539-2eca-4fe7-bf0a-a75f5995d083")
+	)
+	(wire
 		(pts (xy 38.1 218.44) (xy 45.72 218.44))
 		(stroke (width 0) (type default))
 		(uuid "76672676-c759-479d-b650-c4a1368eec2f")
@@ -4362,11 +4335,11 @@
 		(effects (font (size 2 2) (bold yes)) (justify left bottom))
 		(uuid "ae3003f2-e024-4dc4-82fb-cab0c253919b")
 	)
-	(text "C1 and C2 mount off the board,\nsoldered to CAP+ and CAP-."
+	(text "C1 mounts off the board, soldered across\nBAT+ and BAT- together with the battery leads."
 		(exclude_from_sim no)
-		(at 163.83 35.56 0)
+		(at 114.3 35.56 0)
 		(effects (font (size 1.27 1.27)) (justify left top))
-		(uuid "dabc07c1-66c4-470b-bd93-8567d4780235")
+		(uuid "8142a01d-ab00-4bfc-94ef-3634ba3f481d")
 	)
 	(text "2. CURRENT SENSE 20 mV/A  +  VOLTAGE SENSE 11:1"
 		(exclude_from_sim no)
@@ -4434,7 +4407,7 @@
 		(effects (font (size 2 2) (bold yes)) (justify left bottom))
 		(uuid "158c72d0-0631-4be1-85c5-0a558f35790b")
 	)
-	(text "NOTES\n1. Target 50 A WITH prop airflow. Each FET is rated 205 A at a 25 C case but 31 A on a bare PCB in still air. Verify thermally on the real board.\n2. C1/C2 are required. They carry the PWM ripple current; solder them to CAP+ / CAP- with the shortest possible leads. Do not fly without them.\n3. Place the 2x 10u + 100n of each half bridge directly at its FET pair (VM to low-side source). This loop sets the switching spike.\n4. Snubbers (2.2 ohm + 2.2n) and 10 ohm gate resistors are starting values. Tune on the bench with a scope; FET limit is 40 V.\n5. D1 is a small 200 W TVS: it clips brief battery-lead spikes only and does not replace C1/C2. No reverse-polarity protection.\n6. RS1: Kelvin sense. INA280A3 = 100 V/V x 0.2 mohm = 20 mV/A, full scale 165 A. Divider 110k/10k = 11.0 (AM32 value 110).\n7. Pins match the stock AM32 AT32DEV_F421 target. RPM, current, voltage and temperature return over DShot on the SIG pad.\n8. +10V = 0.8 V x (1 + 100k/8.66k) = 10.04 V. Falls to about 9.5 V at 9.9 V input; the driver needs 8 V minimum, so no 2S.\n9. Keep BEMF, CURR, VSENSE and VDDA away from phase copper."
+	(text "NOTES\n1. Target 50 A WITH prop airflow. Each FET is rated 205 A at a 25 C case but 31 A on a bare PCB in still air. Verify thermally on the real board.\n2. C1 is required. Solder it across BAT+ / BAT- on the ESC with the shortest possible leads, not at the battery. Do not fly without it.\n3. Place the 2x 10u + 100n of each half bridge directly at its FET pair (VM to low-side source). This loop sets the switching spike.\n4. Snubbers (2.2 ohm + 2.2n) and 10 ohm gate resistors are starting values. Tune on the bench with a scope; FET limit is 40 V.\n5. D1 is a small 200 W TVS: it clips brief battery-lead spikes only and does not replace C1. No reverse-polarity protection.\n6. RS1: Kelvin sense. INA280A3 = 100 V/V x 0.2 mohm = 20 mV/A, full scale 165 A. Divider 110k/10k = 11.0 (AM32 value 110).\n7. Pins match the stock AM32 AT32DEV_F421 target. RPM, current, voltage and temperature return over DShot on the SIG pad.\n8. +10V = 0.8 V x (1 + 100k/8.66k) = 10.04 V. Falls to about 9.5 V at 9.9 V input; the driver needs 8 V minimum, so no 2S.\n9. Keep BEMF, CURR, VSENSE and VDDA away from phase copper."
 		(exclude_from_sim no)
 		(at 12.7 255.27 0)
 		(effects (font (size 1.27 1.27)) (justify left top))
@@ -4446,9 +4419,9 @@
 		(uuid "c12bb167-26dd-4d1c-bf06-820a97cd399d")
 	)
 	(label "VM"
-		(at 53.34 27.94 0)
+		(at 78.74 27.94 0)
 		(effects (font (size 1.27 1.27)) (justify left bottom))
-		(uuid "623b456a-ef57-45a0-a19a-dd63c6c15e6d")
+		(uuid "e6490f6d-e8e1-4794-ace3-6287628588cf")
 	)
 	(label "VM"
 		(at 190.5 27.94 0)
@@ -4730,6 +4703,11 @@
 		(effects (font (size 1.27 1.27)) (justify right bottom))
 		(uuid "13724a6b-77c3-4fa8-9994-cfaba8ea5788")
 	)
+	(label "VM"
+		(at 386.08 170.18 270)
+		(effects (font (size 1.27 1.27)) (justify right bottom))
+		(uuid "cefe6726-61e1-4ace-be3f-5c55016494e5")
+	)
 	(label "HO_A"
 		(at 27.94 218.44 180)
 		(effects (font (size 1.27 1.27)) (justify right bottom))
@@ -4973,7 +4951,7 @@
 	)
 	(symbol
 		(lib_id "Device:R")
-		(at 44.45 27.94 90)
+		(at 69.85 27.94 90)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -4981,35 +4959,35 @@
 		(dnp no)
 		(uuid "6e48f3da-05d8-4702-84c8-49f1037b4cd7")
 		(property "Reference" "RS1"
-			(at 44.45 25.4 90)
+			(at 69.85 25.4 90)
 			(effects (font (size 1.27 1.27)))
 		)
 		(property "Value" "0.2m 1% 6W"
-			(at 44.45 30.48 90)
+			(at 69.85 30.48 90)
 			(effects (font (size 1.27 1.27)))
 		)
 		(property "Footprint" "JaisorEsc:R_Shunt_2512_Yezhan_ASR"
-			(at 44.45 27.94 0)
+			(at 69.85 27.94 0)
 			(hide yes)
 			(effects (font (size 1.27 1.27)))
 		)
 		(property "Datasheet" "~"
-			(at 44.45 27.94 0)
+			(at 69.85 27.94 0)
 			(hide yes)
 			(effects (font (size 1.27 1.27)))
 		)
 		(property "Description" "Current shunt; route Kelvin sense traces from the inner pad edges"
-			(at 44.45 27.94 0)
+			(at 69.85 27.94 0)
 			(hide yes)
 			(effects (font (size 1.27 1.27)))
 		)
 		(property "MPN" "ASR-S-3-0.2F"
-			(at 44.45 27.94 0)
+			(at 69.85 27.94 0)
 			(hide yes)
 			(effects (font (size 1.27 1.27)))
 		)
 		(property "LCSC" "C695806"
-			(at 44.45 27.94 0)
+			(at 69.85 27.94 0)
 			(hide yes)
 			(effects (font (size 1.27 1.27)))
 		)
@@ -5030,7 +5008,7 @@
 	)
 	(symbol
 		(lib_id "Device:D_Zener")
-		(at 66.04 31.75 270)
+		(at 91.44 31.75 270)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -5038,35 +5016,35 @@
 		(dnp no)
 		(uuid "910abb0c-94af-4dc2-89ab-bef9952b6e16")
 		(property "Reference" "D1"
-			(at 68.58 30.48 90)
+			(at 93.98 30.48 90)
 			(effects (font (size 1.27 1.27)) (justify left))
 		)
 		(property "Value" "SMF26A"
-			(at 68.58 33.02 90)
+			(at 93.98 33.02 90)
 			(effects (font (size 1.27 1.27)) (justify left))
 		)
 		(property "Footprint" "Diode_SMD:D_SOD-123F"
-			(at 66.04 31.75 0)
+			(at 91.44 31.75 0)
 			(hide yes)
 			(effects (font (size 1.27 1.27)))
 		)
 		(property "Datasheet" "~"
-			(at 66.04 31.75 0)
+			(at 91.44 31.75 0)
 			(hide yes)
 			(effects (font (size 1.27 1.27)))
 		)
 		(property "Description" "200 W unidirectional TVS, 26 V standoff, SOD-123FL"
-			(at 66.04 31.75 0)
+			(at 91.44 31.75 0)
 			(hide yes)
 			(effects (font (size 1.27 1.27)))
 		)
 		(property "MPN" "SMF26A-E3-08"
-			(at 66.04 31.75 0)
+			(at 91.44 31.75 0)
 			(hide yes)
 			(effects (font (size 1.27 1.27)))
 		)
 		(property "LCSC" "C1973422"
-			(at 66.04 31.75 0)
+			(at 91.44 31.75 0)
 			(hide yes)
 			(effects (font (size 1.27 1.27)))
 		)
@@ -5087,7 +5065,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 66.04 35.56 0)
+		(at 91.44 35.56 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom no)
@@ -5095,26 +5073,26 @@
 		(dnp no)
 		(uuid "778badc8-85aa-40b5-ba90-6d5eff6c50f5")
 		(property "Reference" "#PWR002"
-			(at 66.04 35.56 0)
+			(at 91.44 35.56 0)
 			(hide yes)
 			(effects (font (size 1.27 1.27)))
 		)
 		(property "Value" "GND"
-			(at 66.04 39.37 0)
+			(at 91.44 39.37 0)
 			(effects (font (size 1.27 1.27)))
 		)
 		(property "Footprint" ""
-			(at 66.04 35.56 0)
+			(at 91.44 35.56 0)
 			(hide yes)
 			(effects (font (size 1.27 1.27)))
 		)
 		(property "Datasheet" "~"
-			(at 66.04 35.56 0)
+			(at 91.44 35.56 0)
 			(hide yes)
 			(effects (font (size 1.27 1.27)))
 		)
 		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 66.04 35.56 0)
+			(at 91.44 35.56 0)
 			(hide yes)
 			(effects (font (size 1.27 1.27)))
 		)
@@ -5132,7 +5110,7 @@
 	)
 	(symbol
 		(lib_id "Device:C_Polarized")
-		(at 88.9 31.75 0)
+		(at 43.18 31.75 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -5140,30 +5118,25 @@
 		(dnp no)
 		(uuid "a4ff6da5-0c60-4030-9bc7-c13375d75316")
 		(property "Reference" "C1"
-			(at 91.44 30.48 0)
+			(at 45.72 30.48 0)
 			(effects (font (size 1.27 1.27)) (justify left))
 		)
-		(property "Value" "470u 35V"
-			(at 91.44 33.02 0)
+		(property "Value" "1000u 35V low-ESR"
+			(at 45.72 33.02 0)
 			(effects (font (size 1.27 1.27)) (justify left))
 		)
 		(property "Footprint" ""
-			(at 88.9 31.75 0)
+			(at 43.18 31.75 0)
 			(hide yes)
 			(effects (font (size 1.27 1.27)))
 		)
 		(property "Datasheet" "~"
-			(at 88.9 31.75 0)
+			(at 43.18 31.75 0)
 			(hide yes)
 			(effects (font (size 1.27 1.27)))
 		)
-		(property "Description" "Low-impedance electrolytic 10x16 mm, wired to the CAP+ / CAP- pads; shortest possible leads"
-			(at 88.9 31.75 0)
-			(hide yes)
-			(effects (font (size 1.27 1.27)))
-		)
-		(property "MPN" "EEU-FR1V471"
-			(at 88.9 31.75 0)
+		(property "Description" "Low-ESR electrolytic, soldered across BAT+ / BAT- at the ESC with short leads; or two 470 uF 35 V (EEU-FR1V471) in parallel"
+			(at 43.18 31.75 0)
 			(hide yes)
 			(effects (font (size 1.27 1.27)))
 		)
@@ -5184,7 +5157,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 88.9 35.56 0)
+		(at 43.18 35.56 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom no)
@@ -5192,26 +5165,26 @@
 		(dnp no)
 		(uuid "d120e9df-68f6-4d3c-80a7-8072a23a82ca")
 		(property "Reference" "#PWR003"
-			(at 88.9 35.56 0)
+			(at 43.18 35.56 0)
 			(hide yes)
 			(effects (font (size 1.27 1.27)))
 		)
 		(property "Value" "GND"
-			(at 88.9 39.37 0)
+			(at 43.18 39.37 0)
 			(effects (font (size 1.27 1.27)))
 		)
 		(property "Footprint" ""
-			(at 88.9 35.56 0)
+			(at 43.18 35.56 0)
 			(hide yes)
 			(effects (font (size 1.27 1.27)))
 		)
 		(property "Datasheet" "~"
-			(at 88.9 35.56 0)
+			(at 43.18 35.56 0)
 			(hide yes)
 			(effects (font (size 1.27 1.27)))
 		)
 		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 88.9 35.56 0)
+			(at 43.18 35.56 0)
 			(hide yes)
 			(effects (font (size 1.27 1.27)))
 		)
@@ -5222,236 +5195,6 @@
 			(project "JaisorEsc"
 				(path "/13dbba17-ca3b-4b81-bafb-0333d7a2afaf"
 					(reference "#PWR003")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Device:C_Polarized")
-		(at 111.76 31.75 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board no)
-		(dnp no)
-		(uuid "a76dbca5-6302-414f-b451-8dc886b1588c")
-		(property "Reference" "C2"
-			(at 114.3 30.48 0)
-			(effects (font (size 1.27 1.27)) (justify left))
-		)
-		(property "Value" "470u 35V"
-			(at 114.3 33.02 0)
-			(effects (font (size 1.27 1.27)) (justify left))
-		)
-		(property "Footprint" ""
-			(at 111.76 31.75 0)
-			(hide yes)
-			(effects (font (size 1.27 1.27)))
-		)
-		(property "Datasheet" "~"
-			(at 111.76 31.75 0)
-			(hide yes)
-			(effects (font (size 1.27 1.27)))
-		)
-		(property "Description" "Low-impedance electrolytic 10x16 mm, wired to the CAP+ / CAP- pads; shortest possible leads"
-			(at 111.76 31.75 0)
-			(hide yes)
-			(effects (font (size 1.27 1.27)))
-		)
-		(property "MPN" "EEU-FR1V471"
-			(at 111.76 31.75 0)
-			(hide yes)
-			(effects (font (size 1.27 1.27)))
-		)
-		(pin "1"
-			(uuid "a6250b3d-ef35-4ce4-89b4-38428fd6b408")
-		)
-		(pin "2"
-			(uuid "0ee9bf1f-e912-422f-ab08-eea7d7fd478b")
-		)
-		(instances
-			(project "JaisorEsc"
-				(path "/13dbba17-ca3b-4b81-bafb-0333d7a2afaf"
-					(reference "C2")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:GND")
-		(at 111.76 35.56 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board no)
-		(dnp no)
-		(uuid "1aafe0a1-0ddb-4df5-85ae-d027465c5171")
-		(property "Reference" "#PWR004"
-			(at 111.76 35.56 0)
-			(hide yes)
-			(effects (font (size 1.27 1.27)))
-		)
-		(property "Value" "GND"
-			(at 111.76 39.37 0)
-			(effects (font (size 1.27 1.27)))
-		)
-		(property "Footprint" ""
-			(at 111.76 35.56 0)
-			(hide yes)
-			(effects (font (size 1.27 1.27)))
-		)
-		(property "Datasheet" "~"
-			(at 111.76 35.56 0)
-			(hide yes)
-			(effects (font (size 1.27 1.27)))
-		)
-		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 111.76 35.56 0)
-			(hide yes)
-			(effects (font (size 1.27 1.27)))
-		)
-		(pin "1"
-			(uuid "95c5c81f-6ce5-417f-9220-a53c506c8720")
-		)
-		(instances
-			(project "JaisorEsc"
-				(path "/13dbba17-ca3b-4b81-bafb-0333d7a2afaf"
-					(reference "#PWR004")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Connector_Generic:Conn_01x01")
-		(at 154.94 38.1 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board yes)
-		(dnp no)
-		(uuid "06d19566-ef06-40ba-864a-869f4962aca2")
-		(property "Reference" "J9"
-			(at 154.94 35.56 0)
-			(effects (font (size 1.27 1.27)))
-		)
-		(property "Value" "CAP+"
-			(at 154.94 40.64 0)
-			(effects (font (size 1.27 1.27)))
-		)
-		(property "Footprint" "JaisorEsc:Pad_2.6x2.6mm"
-			(at 154.94 38.1 0)
-			(hide yes)
-			(effects (font (size 1.27 1.27)))
-		)
-		(property "Datasheet" "~"
-			(at 154.94 38.1 0)
-			(hide yes)
-			(effects (font (size 1.27 1.27)))
-		)
-		(property "Description" "Generic connector, single row, 01x01, script generated (kicad-library-utils/schlib/autogen/connector/)"
-			(at 154.94 38.1 0)
-			(hide yes)
-			(effects (font (size 1.27 1.27)))
-		)
-		(pin "1"
-			(uuid "715aa42b-a448-4d76-a083-86238d6ec184")
-		)
-		(instances
-			(project "JaisorEsc"
-				(path "/13dbba17-ca3b-4b81-bafb-0333d7a2afaf"
-					(reference "J9")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Connector_Generic:Conn_01x01")
-		(at 154.94 48.26 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board yes)
-		(dnp no)
-		(uuid "015ebc88-5ba3-4df8-bd70-7c31e94f5dfe")
-		(property "Reference" "J10"
-			(at 154.94 45.72 0)
-			(effects (font (size 1.27 1.27)))
-		)
-		(property "Value" "CAP-"
-			(at 154.94 50.8 0)
-			(effects (font (size 1.27 1.27)))
-		)
-		(property "Footprint" "JaisorEsc:Pad_2.6x2.6mm"
-			(at 154.94 48.26 0)
-			(hide yes)
-			(effects (font (size 1.27 1.27)))
-		)
-		(property "Datasheet" "~"
-			(at 154.94 48.26 0)
-			(hide yes)
-			(effects (font (size 1.27 1.27)))
-		)
-		(property "Description" "Generic connector, single row, 01x01, script generated (kicad-library-utils/schlib/autogen/connector/)"
-			(at 154.94 48.26 0)
-			(hide yes)
-			(effects (font (size 1.27 1.27)))
-		)
-		(pin "1"
-			(uuid "e3b84f59-0adb-42b2-a0ac-cc3c0c1bde20")
-		)
-		(instances
-			(project "JaisorEsc"
-				(path "/13dbba17-ca3b-4b81-bafb-0333d7a2afaf"
-					(reference "J10")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:GND")
-		(at 144.78 50.8 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board no)
-		(dnp no)
-		(uuid "a82ee99b-9bfc-494c-9460-0cf94fd59a16")
-		(property "Reference" "#PWR005"
-			(at 144.78 50.8 0)
-			(hide yes)
-			(effects (font (size 1.27 1.27)))
-		)
-		(property "Value" "GND"
-			(at 144.78 54.61 0)
-			(effects (font (size 1.27 1.27)))
-		)
-		(property "Footprint" ""
-			(at 144.78 50.8 0)
-			(hide yes)
-			(effects (font (size 1.27 1.27)))
-		)
-		(property "Datasheet" "~"
-			(at 144.78 50.8 0)
-			(hide yes)
-			(effects (font (size 1.27 1.27)))
-		)
-		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 144.78 50.8 0)
-			(hide yes)
-			(effects (font (size 1.27 1.27)))
-		)
-		(pin "1"
-			(uuid "d3a9fefd-ae55-464e-9bb6-f4b23716545a")
-		)
-		(instances
-			(project "JaisorEsc"
-				(path "/13dbba17-ca3b-4b81-bafb-0333d7a2afaf"
-					(reference "#PWR005")
 					(unit 1)
 				)
 			)
@@ -5531,8 +5274,8 @@
 		(in_bom no)
 		(on_board no)
 		(dnp no)
-		(uuid "ddd1c01f-4b8e-4ef3-bfda-b0395bee075a")
-		(property "Reference" "#PWR006"
+		(uuid "1aafe0a1-0ddb-4df5-85ae-d027465c5171")
+		(property "Reference" "#PWR004"
 			(at 276.86 30.48 0)
 			(hide yes)
 			(effects (font (size 1.27 1.27)))
@@ -5557,12 +5300,12 @@
 			(effects (font (size 1.27 1.27)))
 		)
 		(pin "1"
-			(uuid "a1776b65-1509-4110-ba33-c74b211be97c")
+			(uuid "95c5c81f-6ce5-417f-9220-a53c506c8720")
 		)
 		(instances
 			(project "JaisorEsc"
 				(path "/13dbba17-ca3b-4b81-bafb-0333d7a2afaf"
-					(reference "#PWR006")
+					(reference "#PWR004")
 					(unit 1)
 				)
 			)
@@ -5576,8 +5319,8 @@
 		(in_bom no)
 		(on_board no)
 		(dnp no)
-		(uuid "540d370a-1d32-460d-be58-0e01bba88220")
-		(property "Reference" "#PWR007"
+		(uuid "a82ee99b-9bfc-494c-9460-0cf94fd59a16")
+		(property "Reference" "#PWR005"
 			(at 276.86 45.72 0)
 			(hide yes)
 			(effects (font (size 1.27 1.27)))
@@ -5602,12 +5345,12 @@
 			(effects (font (size 1.27 1.27)))
 		)
 		(pin "1"
-			(uuid "b221edaa-7790-4ae3-b764-5ce3873a017a")
+			(uuid "d3a9fefd-ae55-464e-9bb6-f4b23716545a")
 		)
 		(instances
 			(project "JaisorEsc"
 				(path "/13dbba17-ca3b-4b81-bafb-0333d7a2afaf"
-					(reference "#PWR007")
+					(reference "#PWR005")
 					(unit 1)
 				)
 			)
@@ -5678,8 +5421,8 @@
 		(in_bom no)
 		(on_board no)
 		(dnp no)
-		(uuid "883393bd-fea8-4614-b7b5-de4b84c42af5")
-		(property "Reference" "#PWR008"
+		(uuid "ddd1c01f-4b8e-4ef3-bfda-b0395bee075a")
+		(property "Reference" "#PWR006"
 			(at 309.88 27.94 0)
 			(hide yes)
 			(effects (font (size 1.27 1.27)))
@@ -5704,12 +5447,12 @@
 			(effects (font (size 1.27 1.27)))
 		)
 		(pin "1"
-			(uuid "123c88b2-05f0-49a0-b042-1041ec7fb87f")
+			(uuid "a1776b65-1509-4110-ba33-c74b211be97c")
 		)
 		(instances
 			(project "JaisorEsc"
 				(path "/13dbba17-ca3b-4b81-bafb-0333d7a2afaf"
-					(reference "#PWR008")
+					(reference "#PWR006")
 					(unit 1)
 				)
 			)
@@ -5723,8 +5466,8 @@
 		(in_bom no)
 		(on_board no)
 		(dnp no)
-		(uuid "1ca7acd6-17a0-4906-b33a-091efa5a27b1")
-		(property "Reference" "#PWR009"
+		(uuid "540d370a-1d32-460d-be58-0e01bba88220")
+		(property "Reference" "#PWR007"
 			(at 309.88 20.32 0)
 			(hide yes)
 			(effects (font (size 1.27 1.27)))
@@ -5749,12 +5492,12 @@
 			(effects (font (size 1.27 1.27)))
 		)
 		(pin "1"
-			(uuid "8c645a55-77bb-47c4-8add-d3d933c283ae")
+			(uuid "b221edaa-7790-4ae3-b764-5ce3873a017a")
 		)
 		(instances
 			(project "JaisorEsc"
 				(path "/13dbba17-ca3b-4b81-bafb-0333d7a2afaf"
-					(reference "#PWR009")
+					(reference "#PWR007")
 					(unit 1)
 				)
 			)
@@ -5882,8 +5625,8 @@
 		(in_bom no)
 		(on_board no)
 		(dnp no)
-		(uuid "38c7c4a4-cb29-41be-9c33-7fc9c746a871")
-		(property "Reference" "#PWR010"
+		(uuid "883393bd-fea8-4614-b7b5-de4b84c42af5")
+		(property "Reference" "#PWR008"
 			(at 309.88 45.72 0)
 			(hide yes)
 			(effects (font (size 1.27 1.27)))
@@ -5908,12 +5651,12 @@
 			(effects (font (size 1.27 1.27)))
 		)
 		(pin "1"
-			(uuid "fc819da9-5196-4358-9516-b7b758a0229f")
+			(uuid "123c88b2-05f0-49a0-b042-1041ec7fb87f")
 		)
 		(instances
 			(project "JaisorEsc"
 				(path "/13dbba17-ca3b-4b81-bafb-0333d7a2afaf"
-					(reference "#PWR010")
+					(reference "#PWR008")
 					(unit 1)
 				)
 			)
@@ -6041,8 +5784,8 @@
 		(in_bom no)
 		(on_board no)
 		(dnp no)
-		(uuid "b84292bf-0c2b-4954-a669-4742f1132686")
-		(property "Reference" "#PWR011"
+		(uuid "1ca7acd6-17a0-4906-b33a-091efa5a27b1")
+		(property "Reference" "#PWR009"
 			(at 358.14 40.64 0)
 			(hide yes)
 			(effects (font (size 1.27 1.27)))
@@ -6067,12 +5810,12 @@
 			(effects (font (size 1.27 1.27)))
 		)
 		(pin "1"
-			(uuid "1c932d1e-bbb4-4978-adb0-a2e7bfd44a7c")
+			(uuid "8c645a55-77bb-47c4-8add-d3d933c283ae")
 		)
 		(instances
 			(project "JaisorEsc"
 				(path "/13dbba17-ca3b-4b81-bafb-0333d7a2afaf"
-					(reference "#PWR011")
+					(reference "#PWR009")
 					(unit 1)
 				)
 			)
@@ -6143,8 +5886,8 @@
 		(in_bom no)
 		(on_board no)
 		(dnp no)
-		(uuid "8390ba12-15b3-4c9c-8835-9097c5293ba5")
-		(property "Reference" "#PWR012"
+		(uuid "38c7c4a4-cb29-41be-9c33-7fc9c746a871")
+		(property "Reference" "#PWR010"
 			(at 378.46 40.64 0)
 			(hide yes)
 			(effects (font (size 1.27 1.27)))
@@ -6169,12 +5912,12 @@
 			(effects (font (size 1.27 1.27)))
 		)
 		(pin "1"
-			(uuid "ec81a047-0fe9-4d7b-86fb-2c00c28f939d")
+			(uuid "fc819da9-5196-4358-9516-b7b758a0229f")
 		)
 		(instances
 			(project "JaisorEsc"
 				(path "/13dbba17-ca3b-4b81-bafb-0333d7a2afaf"
-					(reference "#PWR012")
+					(reference "#PWR010")
 					(unit 1)
 				)
 			)
@@ -6371,8 +6114,8 @@
 		(in_bom no)
 		(on_board no)
 		(dnp no)
-		(uuid "8aca5c47-070c-45e4-9a65-060b869f7eb4")
-		(property "Reference" "#PWR013"
+		(uuid "b84292bf-0c2b-4954-a669-4742f1132686")
+		(property "Reference" "#PWR011"
 			(at 31.75 86.36 0)
 			(hide yes)
 			(effects (font (size 1.27 1.27)))
@@ -6397,12 +6140,12 @@
 			(effects (font (size 1.27 1.27)))
 		)
 		(pin "1"
-			(uuid "a8426c9b-b198-430d-816d-b1a97cd9dbdf")
+			(uuid "1c932d1e-bbb4-4978-adb0-a2e7bfd44a7c")
 		)
 		(instances
 			(project "JaisorEsc"
 				(path "/13dbba17-ca3b-4b81-bafb-0333d7a2afaf"
-					(reference "#PWR013")
+					(reference "#PWR011")
 					(unit 1)
 				)
 			)
@@ -6473,8 +6216,8 @@
 		(in_bom no)
 		(on_board no)
 		(dnp no)
-		(uuid "175c7f85-3ae1-4894-ae09-e0eecb88d1bd")
-		(property "Reference" "#PWR014"
+		(uuid "8390ba12-15b3-4c9c-8835-9097c5293ba5")
+		(property "Reference" "#PWR012"
 			(at 50.8 86.36 0)
 			(hide yes)
 			(effects (font (size 1.27 1.27)))
@@ -6499,12 +6242,12 @@
 			(effects (font (size 1.27 1.27)))
 		)
 		(pin "1"
-			(uuid "6af21b01-2541-4709-9fbd-45d0a528ecee")
+			(uuid "ec81a047-0fe9-4d7b-86fb-2c00c28f939d")
 		)
 		(instances
 			(project "JaisorEsc"
 				(path "/13dbba17-ca3b-4b81-bafb-0333d7a2afaf"
-					(reference "#PWR014")
+					(reference "#PWR012")
 					(unit 1)
 				)
 			)
@@ -6564,8 +6307,8 @@
 		(in_bom no)
 		(on_board no)
 		(dnp no)
-		(uuid "8aa78d38-b7f0-4de5-bcf8-f00fb169b019")
-		(property "Reference" "#PWR015"
+		(uuid "8aca5c47-070c-45e4-9a65-060b869f7eb4")
+		(property "Reference" "#PWR013"
 			(at 78.74 99.06 0)
 			(hide yes)
 			(effects (font (size 1.27 1.27)))
@@ -6590,12 +6333,12 @@
 			(effects (font (size 1.27 1.27)))
 		)
 		(pin "1"
-			(uuid "745fa3fa-3d88-4354-9f48-8fd0ec51a755")
+			(uuid "a8426c9b-b198-430d-816d-b1a97cd9dbdf")
 		)
 		(instances
 			(project "JaisorEsc"
 				(path "/13dbba17-ca3b-4b81-bafb-0333d7a2afaf"
-					(reference "#PWR015")
+					(reference "#PWR013")
 					(unit 1)
 				)
 			)
@@ -6837,8 +6580,8 @@
 		(in_bom no)
 		(on_board no)
 		(dnp no)
-		(uuid "abb62923-c186-42cc-8c40-0f2f774efbad")
-		(property "Reference" "#PWR016"
+		(uuid "175c7f85-3ae1-4894-ae09-e0eecb88d1bd")
+		(property "Reference" "#PWR014"
 			(at 121.92 101.6 0)
 			(hide yes)
 			(effects (font (size 1.27 1.27)))
@@ -6863,12 +6606,12 @@
 			(effects (font (size 1.27 1.27)))
 		)
 		(pin "1"
-			(uuid "43f45677-ce21-4681-988f-c6ba1ef9a0b7")
+			(uuid "6af21b01-2541-4709-9fbd-45d0a528ecee")
 		)
 		(instances
 			(project "JaisorEsc"
 				(path "/13dbba17-ca3b-4b81-bafb-0333d7a2afaf"
-					(reference "#PWR016")
+					(reference "#PWR014")
 					(unit 1)
 				)
 			)
@@ -6939,8 +6682,8 @@
 		(in_bom no)
 		(on_board no)
 		(dnp no)
-		(uuid "ea1a8a9e-cfb2-41b6-93fb-d77145399a3a")
-		(property "Reference" "#PWR017"
+		(uuid "8aa78d38-b7f0-4de5-bcf8-f00fb169b019")
+		(property "Reference" "#PWR015"
 			(at 137.16 93.98 0)
 			(hide yes)
 			(effects (font (size 1.27 1.27)))
@@ -6965,12 +6708,12 @@
 			(effects (font (size 1.27 1.27)))
 		)
 		(pin "1"
-			(uuid "da2f24b6-2cce-4a58-a237-7ea52c11c4c5")
+			(uuid "745fa3fa-3d88-4354-9f48-8fd0ec51a755")
 		)
 		(instances
 			(project "JaisorEsc"
 				(path "/13dbba17-ca3b-4b81-bafb-0333d7a2afaf"
-					(reference "#PWR017")
+					(reference "#PWR015")
 					(unit 1)
 				)
 			)
@@ -7041,8 +6784,8 @@
 		(in_bom no)
 		(on_board no)
 		(dnp no)
-		(uuid "a598b224-af16-407c-8000-5ae4e308afa5")
-		(property "Reference" "#PWR018"
+		(uuid "abb62923-c186-42cc-8c40-0f2f774efbad")
+		(property "Reference" "#PWR016"
 			(at 157.48 93.98 0)
 			(hide yes)
 			(effects (font (size 1.27 1.27)))
@@ -7067,12 +6810,12 @@
 			(effects (font (size 1.27 1.27)))
 		)
 		(pin "1"
-			(uuid "a16f576d-4668-4e33-b295-9667c8349e44")
+			(uuid "43f45677-ce21-4681-988f-c6ba1ef9a0b7")
 		)
 		(instances
 			(project "JaisorEsc"
 				(path "/13dbba17-ca3b-4b81-bafb-0333d7a2afaf"
-					(reference "#PWR018")
+					(reference "#PWR016")
 					(unit 1)
 				)
 			)
@@ -7158,8 +6901,8 @@
 		(in_bom no)
 		(on_board no)
 		(dnp no)
-		(uuid "18ebe726-fd97-459e-a8ce-60ab0c94e542")
-		(property "Reference" "#PWR019"
+		(uuid "ea1a8a9e-cfb2-41b6-93fb-d77145399a3a")
+		(property "Reference" "#PWR017"
 			(at 157.48 86.36 0)
 			(hide yes)
 			(effects (font (size 1.27 1.27)))
@@ -7184,12 +6927,12 @@
 			(effects (font (size 1.27 1.27)))
 		)
 		(pin "1"
-			(uuid "5a32799e-a5b7-48d0-b645-94166e8c73cf")
+			(uuid "da2f24b6-2cce-4a58-a237-7ea52c11c4c5")
 		)
 		(instances
 			(project "JaisorEsc"
 				(path "/13dbba17-ca3b-4b81-bafb-0333d7a2afaf"
-					(reference "#PWR019")
+					(reference "#PWR017")
 					(unit 1)
 				)
 			)
@@ -7249,8 +6992,8 @@
 		(in_bom no)
 		(on_board no)
 		(dnp no)
-		(uuid "02026f1c-8b9b-4034-ae8b-e6bd7ced05e0")
-		(property "Reference" "#PWR020"
+		(uuid "a598b224-af16-407c-8000-5ae4e308afa5")
+		(property "Reference" "#PWR018"
 			(at 180.34 96.52 0)
 			(hide yes)
 			(effects (font (size 1.27 1.27)))
@@ -7275,12 +7018,12 @@
 			(effects (font (size 1.27 1.27)))
 		)
 		(pin "1"
-			(uuid "4c9fb24a-8758-4895-a9db-e5c0692e1f37")
+			(uuid "a16f576d-4668-4e33-b295-9667c8349e44")
 		)
 		(instances
 			(project "JaisorEsc"
 				(path "/13dbba17-ca3b-4b81-bafb-0333d7a2afaf"
-					(reference "#PWR020")
+					(reference "#PWR018")
 					(unit 1)
 				)
 			)
@@ -7351,8 +7094,8 @@
 		(in_bom no)
 		(on_board no)
 		(dnp no)
-		(uuid "ee40b906-2d40-4487-a50e-f3144970c598")
-		(property "Reference" "#PWR021"
+		(uuid "18ebe726-fd97-459e-a8ce-60ab0c94e542")
+		(property "Reference" "#PWR019"
 			(at 193.04 93.98 0)
 			(hide yes)
 			(effects (font (size 1.27 1.27)))
@@ -7377,12 +7120,12 @@
 			(effects (font (size 1.27 1.27)))
 		)
 		(pin "1"
-			(uuid "6f3b19cc-f9c5-4486-b870-4d845bc9d8c2")
+			(uuid "5a32799e-a5b7-48d0-b645-94166e8c73cf")
 		)
 		(instances
 			(project "JaisorEsc"
 				(path "/13dbba17-ca3b-4b81-bafb-0333d7a2afaf"
-					(reference "#PWR021")
+					(reference "#PWR019")
 					(unit 1)
 				)
 			)
@@ -7396,8 +7139,8 @@
 		(in_bom no)
 		(on_board no)
 		(dnp no)
-		(uuid "73a09d84-f62e-47e1-8ff9-81fa537f6006")
-		(property "Reference" "#PWR022"
+		(uuid "02026f1c-8b9b-4034-ae8b-e6bd7ced05e0")
+		(property "Reference" "#PWR020"
 			(at 193.04 86.36 0)
 			(hide yes)
 			(effects (font (size 1.27 1.27)))
@@ -7422,12 +7165,12 @@
 			(effects (font (size 1.27 1.27)))
 		)
 		(pin "1"
-			(uuid "4b9429bc-903f-4fc6-93c9-acb1fe8eba8a")
+			(uuid "4c9fb24a-8758-4895-a9db-e5c0692e1f37")
 		)
 		(instances
 			(project "JaisorEsc"
 				(path "/13dbba17-ca3b-4b81-bafb-0333d7a2afaf"
-					(reference "#PWR022")
+					(reference "#PWR020")
 					(unit 1)
 				)
 			)
@@ -7579,8 +7322,8 @@
 		(in_bom no)
 		(on_board no)
 		(dnp no)
-		(uuid "1d3d73f8-1722-44c7-b5d3-e4651e2cd007")
-		(property "Reference" "#PWR023"
+		(uuid "ee40b906-2d40-4487-a50e-f3144970c598")
+		(property "Reference" "#PWR021"
 			(at 299.72 91.44 0)
 			(hide yes)
 			(effects (font (size 1.27 1.27)))
@@ -7605,12 +7348,12 @@
 			(effects (font (size 1.27 1.27)))
 		)
 		(pin "1"
-			(uuid "c1055fcd-ef37-4ce6-a85e-2932e3a9c3e6")
+			(uuid "6f3b19cc-f9c5-4486-b870-4d845bc9d8c2")
 		)
 		(instances
 			(project "JaisorEsc"
 				(path "/13dbba17-ca3b-4b81-bafb-0333d7a2afaf"
-					(reference "#PWR023")
+					(reference "#PWR021")
 					(unit 1)
 				)
 			)
@@ -7624,8 +7367,8 @@
 		(in_bom no)
 		(on_board no)
 		(dnp no)
-		(uuid "be7291cd-252a-48f8-a750-1805668658c5")
-		(property "Reference" "#PWR024"
+		(uuid "73a09d84-f62e-47e1-8ff9-81fa537f6006")
+		(property "Reference" "#PWR022"
 			(at 297.18 78.74 0)
 			(hide yes)
 			(effects (font (size 1.27 1.27)))
@@ -7650,12 +7393,12 @@
 			(effects (font (size 1.27 1.27)))
 		)
 		(pin "1"
-			(uuid "2a88a409-af26-4b59-a2e0-14a053e65cf0")
+			(uuid "4b9429bc-903f-4fc6-93c9-acb1fe8eba8a")
 		)
 		(instances
 			(project "JaisorEsc"
 				(path "/13dbba17-ca3b-4b81-bafb-0333d7a2afaf"
-					(reference "#PWR024")
+					(reference "#PWR022")
 					(unit 1)
 				)
 			)
@@ -7669,8 +7412,8 @@
 		(in_bom no)
 		(on_board no)
 		(dnp no)
-		(uuid "e31a8440-5a1f-4362-a51a-999d7d3b5213")
-		(property "Reference" "#PWR025"
+		(uuid "1d3d73f8-1722-44c7-b5d3-e4651e2cd007")
+		(property "Reference" "#PWR023"
 			(at 317.5 129.54 0)
 			(hide yes)
 			(effects (font (size 1.27 1.27)))
@@ -7695,12 +7438,12 @@
 			(effects (font (size 1.27 1.27)))
 		)
 		(pin "1"
-			(uuid "8d77087f-45d7-458a-a034-ca66fdfa2b51")
+			(uuid "c1055fcd-ef37-4ce6-a85e-2932e3a9c3e6")
 		)
 		(instances
 			(project "JaisorEsc"
 				(path "/13dbba17-ca3b-4b81-bafb-0333d7a2afaf"
-					(reference "#PWR025")
+					(reference "#PWR023")
 					(unit 1)
 				)
 			)
@@ -7771,8 +7514,8 @@
 		(in_bom no)
 		(on_board no)
 		(dnp no)
-		(uuid "f333518e-dc14-477f-aeb1-d7dcaf805392")
-		(property "Reference" "#PWR026"
+		(uuid "be7291cd-252a-48f8-a750-1805668658c5")
+		(property "Reference" "#PWR024"
 			(at 218.44 86.36 0)
 			(hide yes)
 			(effects (font (size 1.27 1.27)))
@@ -7797,12 +7540,12 @@
 			(effects (font (size 1.27 1.27)))
 		)
 		(pin "1"
-			(uuid "195f695d-5493-44c8-bd63-34cc535df63b")
+			(uuid "2a88a409-af26-4b59-a2e0-14a053e65cf0")
 		)
 		(instances
 			(project "JaisorEsc"
 				(path "/13dbba17-ca3b-4b81-bafb-0333d7a2afaf"
-					(reference "#PWR026")
+					(reference "#PWR024")
 					(unit 1)
 				)
 			)
@@ -7873,8 +7616,8 @@
 		(in_bom no)
 		(on_board no)
 		(dnp no)
-		(uuid "243f8f5e-cdb4-4c30-a7a3-9521a4fda70c")
-		(property "Reference" "#PWR027"
+		(uuid "e31a8440-5a1f-4362-a51a-999d7d3b5213")
+		(property "Reference" "#PWR025"
 			(at 236.22 86.36 0)
 			(hide yes)
 			(effects (font (size 1.27 1.27)))
@@ -7899,12 +7642,12 @@
 			(effects (font (size 1.27 1.27)))
 		)
 		(pin "1"
-			(uuid "482da46c-62e1-46a1-be93-7365e5089460")
+			(uuid "8d77087f-45d7-458a-a034-ca66fdfa2b51")
 		)
 		(instances
 			(project "JaisorEsc"
 				(path "/13dbba17-ca3b-4b81-bafb-0333d7a2afaf"
-					(reference "#PWR027")
+					(reference "#PWR025")
 					(unit 1)
 				)
 			)
@@ -7918,8 +7661,8 @@
 		(in_bom no)
 		(on_board no)
 		(dnp no)
-		(uuid "cb6d8dee-3869-4c5e-96b7-a327e3a9e4a2")
-		(property "Reference" "#PWR028"
+		(uuid "f333518e-dc14-477f-aeb1-d7dcaf805392")
+		(property "Reference" "#PWR026"
 			(at 218.44 78.74 0)
 			(hide yes)
 			(effects (font (size 1.27 1.27)))
@@ -7944,12 +7687,12 @@
 			(effects (font (size 1.27 1.27)))
 		)
 		(pin "1"
-			(uuid "ffd0f536-bcbb-45a2-9579-3e5d4cbfa3e4")
+			(uuid "195f695d-5493-44c8-bd63-34cc535df63b")
 		)
 		(instances
 			(project "JaisorEsc"
 				(path "/13dbba17-ca3b-4b81-bafb-0333d7a2afaf"
-					(reference "#PWR028")
+					(reference "#PWR026")
 					(unit 1)
 				)
 			)
@@ -8077,8 +7820,8 @@
 		(in_bom no)
 		(on_board no)
 		(dnp no)
-		(uuid "95398cae-e9e4-48e3-a04e-4848afe9d03b")
-		(property "Reference" "#PWR029"
+		(uuid "243f8f5e-cdb4-4c30-a7a3-9521a4fda70c")
+		(property "Reference" "#PWR027"
 			(at 256.54 86.36 0)
 			(hide yes)
 			(effects (font (size 1.27 1.27)))
@@ -8103,12 +7846,12 @@
 			(effects (font (size 1.27 1.27)))
 		)
 		(pin "1"
-			(uuid "551b92dc-9126-41ae-85e3-016edbfdbac7")
+			(uuid "482da46c-62e1-46a1-be93-7365e5089460")
 		)
 		(instances
 			(project "JaisorEsc"
 				(path "/13dbba17-ca3b-4b81-bafb-0333d7a2afaf"
-					(reference "#PWR029")
+					(reference "#PWR027")
 					(unit 1)
 				)
 			)
@@ -8225,8 +7968,8 @@
 		(in_bom no)
 		(on_board no)
 		(dnp no)
-		(uuid "4333650d-3bed-4b1a-9693-672f3ca35b7c")
-		(property "Reference" "#PWR030"
+		(uuid "cb6d8dee-3869-4c5e-96b7-a327e3a9e4a2")
+		(property "Reference" "#PWR028"
 			(at 218.44 111.76 0)
 			(hide yes)
 			(effects (font (size 1.27 1.27)))
@@ -8251,12 +7994,12 @@
 			(effects (font (size 1.27 1.27)))
 		)
 		(pin "1"
-			(uuid "a9aaab62-5e78-43de-a516-9ffb056948de")
+			(uuid "ffd0f536-bcbb-45a2-9579-3e5d4cbfa3e4")
 		)
 		(instances
 			(project "JaisorEsc"
 				(path "/13dbba17-ca3b-4b81-bafb-0333d7a2afaf"
-					(reference "#PWR030")
+					(reference "#PWR028")
 					(unit 1)
 				)
 			)
@@ -8453,8 +8196,8 @@
 		(in_bom no)
 		(on_board no)
 		(dnp no)
-		(uuid "0607c696-0936-42ec-86fb-4006b1cf9bb9")
-		(property "Reference" "#PWR031"
+		(uuid "95398cae-e9e4-48e3-a04e-4848afe9d03b")
+		(property "Reference" "#PWR029"
 			(at 33.02 139.7 0)
 			(hide yes)
 			(effects (font (size 1.27 1.27)))
@@ -8479,12 +8222,12 @@
 			(effects (font (size 1.27 1.27)))
 		)
 		(pin "1"
-			(uuid "33c1a519-8517-4b56-b474-4d916bebf436")
+			(uuid "551b92dc-9126-41ae-85e3-016edbfdbac7")
 		)
 		(instances
 			(project "JaisorEsc"
 				(path "/13dbba17-ca3b-4b81-bafb-0333d7a2afaf"
-					(reference "#PWR031")
+					(reference "#PWR029")
 					(unit 1)
 				)
 			)
@@ -8498,8 +8241,8 @@
 		(in_bom no)
 		(on_board no)
 		(dnp no)
-		(uuid "99fbd9c8-c437-45d6-9b2b-6c6074d28b16")
-		(property "Reference" "#PWR032"
+		(uuid "4333650d-3bed-4b1a-9693-672f3ca35b7c")
+		(property "Reference" "#PWR030"
 			(at 33.02 132.08 0)
 			(hide yes)
 			(effects (font (size 1.27 1.27)))
@@ -8524,12 +8267,12 @@
 			(effects (font (size 1.27 1.27)))
 		)
 		(pin "1"
-			(uuid "1636c145-9331-480e-a90a-98e7e79efbbc")
+			(uuid "a9aaab62-5e78-43de-a516-9ffb056948de")
 		)
 		(instances
 			(project "JaisorEsc"
 				(path "/13dbba17-ca3b-4b81-bafb-0333d7a2afaf"
-					(reference "#PWR032")
+					(reference "#PWR030")
 					(unit 1)
 				)
 			)
@@ -8714,8 +8457,8 @@
 		(in_bom no)
 		(on_board no)
 		(dnp no)
-		(uuid "9a2f2e95-f2a2-40a5-8c78-14c903fa360d")
-		(property "Reference" "#PWR033"
+		(uuid "0607c696-0936-42ec-86fb-4006b1cf9bb9")
+		(property "Reference" "#PWR031"
 			(at 58.42 187.96 0)
 			(hide yes)
 			(effects (font (size 1.27 1.27)))
@@ -8740,12 +8483,12 @@
 			(effects (font (size 1.27 1.27)))
 		)
 		(pin "1"
-			(uuid "8037de2e-8ea8-4a36-9524-e3cd8b4d49fe")
+			(uuid "33c1a519-8517-4b56-b474-4d916bebf436")
 		)
 		(instances
 			(project "JaisorEsc"
 				(path "/13dbba17-ca3b-4b81-bafb-0333d7a2afaf"
-					(reference "#PWR033")
+					(reference "#PWR031")
 					(unit 1)
 				)
 			)
@@ -8873,8 +8616,8 @@
 		(in_bom no)
 		(on_board no)
 		(dnp no)
-		(uuid "4e3bc5c8-e19e-4789-9d09-00143a6abf22")
-		(property "Reference" "#PWR034"
+		(uuid "99fbd9c8-c437-45d6-9b2b-6c6074d28b16")
+		(property "Reference" "#PWR032"
 			(at 149.86 142.24 0)
 			(hide yes)
 			(effects (font (size 1.27 1.27)))
@@ -8899,12 +8642,12 @@
 			(effects (font (size 1.27 1.27)))
 		)
 		(pin "1"
-			(uuid "e31ed774-357d-4ec0-8677-40dcfb4aaa8c")
+			(uuid "1636c145-9331-480e-a90a-98e7e79efbbc")
 		)
 		(instances
 			(project "JaisorEsc"
 				(path "/13dbba17-ca3b-4b81-bafb-0333d7a2afaf"
-					(reference "#PWR034")
+					(reference "#PWR032")
 					(unit 1)
 				)
 			)
@@ -9089,8 +8832,8 @@
 		(in_bom no)
 		(on_board no)
 		(dnp no)
-		(uuid "c03478d7-157a-4015-9b3d-efc8f9090dea")
-		(property "Reference" "#PWR035"
+		(uuid "9a2f2e95-f2a2-40a5-8c78-14c903fa360d")
+		(property "Reference" "#PWR033"
 			(at 149.86 162.56 0)
 			(hide yes)
 			(effects (font (size 1.27 1.27)))
@@ -9115,12 +8858,12 @@
 			(effects (font (size 1.27 1.27)))
 		)
 		(pin "1"
-			(uuid "b8609537-f89d-4f26-95bb-5fb1124c756a")
+			(uuid "8037de2e-8ea8-4a36-9524-e3cd8b4d49fe")
 		)
 		(instances
 			(project "JaisorEsc"
 				(path "/13dbba17-ca3b-4b81-bafb-0333d7a2afaf"
-					(reference "#PWR035")
+					(reference "#PWR033")
 					(unit 1)
 				)
 			)
@@ -9305,8 +9048,8 @@
 		(in_bom no)
 		(on_board no)
 		(dnp no)
-		(uuid "c444ab6d-c52e-4dee-9380-5f3d1fbd06aa")
-		(property "Reference" "#PWR036"
+		(uuid "4e3bc5c8-e19e-4789-9d09-00143a6abf22")
+		(property "Reference" "#PWR034"
 			(at 149.86 182.88 0)
 			(hide yes)
 			(effects (font (size 1.27 1.27)))
@@ -9331,12 +9074,12 @@
 			(effects (font (size 1.27 1.27)))
 		)
 		(pin "1"
-			(uuid "ddb0d07e-e300-461c-87ef-bb63304620a1")
+			(uuid "e31ed774-357d-4ec0-8677-40dcfb4aaa8c")
 		)
 		(instances
 			(project "JaisorEsc"
 				(path "/13dbba17-ca3b-4b81-bafb-0333d7a2afaf"
-					(reference "#PWR036")
+					(reference "#PWR034")
 					(unit 1)
 				)
 			)
@@ -9509,8 +9252,8 @@
 		(in_bom no)
 		(on_board no)
 		(dnp no)
-		(uuid "4152562d-abd1-499e-b576-a03d806312f2")
-		(property "Reference" "#PWR037"
+		(uuid "c03478d7-157a-4015-9b3d-efc8f9090dea")
+		(property "Reference" "#PWR035"
 			(at 243.84 165.1 0)
 			(hide yes)
 			(effects (font (size 1.27 1.27)))
@@ -9535,12 +9278,12 @@
 			(effects (font (size 1.27 1.27)))
 		)
 		(pin "1"
-			(uuid "9c61a837-7d7e-44c8-af67-c6004a9d5c35")
+			(uuid "b8609537-f89d-4f26-95bb-5fb1124c756a")
 		)
 		(instances
 			(project "JaisorEsc"
 				(path "/13dbba17-ca3b-4b81-bafb-0333d7a2afaf"
-					(reference "#PWR037")
+					(reference "#PWR035")
 					(unit 1)
 				)
 			)
@@ -9656,8 +9399,8 @@
 		(in_bom no)
 		(on_board no)
 		(dnp no)
-		(uuid "b5ddc1fb-7c3b-474e-84a5-1634305a082e")
-		(property "Reference" "#PWR038"
+		(uuid "c444ab6d-c52e-4dee-9380-5f3d1fbd06aa")
+		(property "Reference" "#PWR036"
 			(at 297.18 160.02 0)
 			(hide yes)
 			(effects (font (size 1.27 1.27)))
@@ -9682,12 +9425,12 @@
 			(effects (font (size 1.27 1.27)))
 		)
 		(pin "1"
-			(uuid "95b69026-f926-49d4-a716-2787da75791c")
+			(uuid "ddb0d07e-e300-461c-87ef-bb63304620a1")
 		)
 		(instances
 			(project "JaisorEsc"
 				(path "/13dbba17-ca3b-4b81-bafb-0333d7a2afaf"
-					(reference "#PWR038")
+					(reference "#PWR036")
 					(unit 1)
 				)
 			)
@@ -9877,8 +9620,8 @@
 		(in_bom no)
 		(on_board no)
 		(dnp no)
-		(uuid "bdbf5c80-959b-4e52-83fe-5c8a7bd7e3aa")
-		(property "Reference" "#PWR039"
+		(uuid "4152562d-abd1-499e-b576-a03d806312f2")
+		(property "Reference" "#PWR037"
 			(at 375.92 170.18 0)
 			(hide yes)
 			(effects (font (size 1.27 1.27)))
@@ -9903,12 +9646,56 @@
 			(effects (font (size 1.27 1.27)))
 		)
 		(pin "1"
-			(uuid "d2405d21-7765-4878-b883-12a111d49a69")
+			(uuid "9c61a837-7d7e-44c8-af67-c6004a9d5c35")
 		)
 		(instances
 			(project "JaisorEsc"
 				(path "/13dbba17-ca3b-4b81-bafb-0333d7a2afaf"
-					(reference "#PWR039")
+					(reference "#PWR037")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Connector:TestPoint")
+		(at 386.08 165.1 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(dnp no)
+		(uuid "79c2a7e3-1044-40f5-b634-c01267dd76cc")
+		(property "Reference" "TP5"
+			(at 386.08 157.48 0)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Value" "VM"
+			(at 386.08 160.02 0)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Footprint" "JaisorEsc:TestPad_1.4x1.9mm"
+			(at 386.08 165.1 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Datasheet" "~"
+			(at 386.08 165.1 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)))
+		)
+		(property "Description" "test point"
+			(at 386.08 165.1 0)
+			(hide yes)
+			(effects (font (size 1.27 1.27)))
+		)
+		(pin "1"
+			(uuid "78cfcea2-91e5-4b54-9aec-0fb34659fb84")
+		)
+		(instances
+			(project "JaisorEsc"
+				(path "/13dbba17-ca3b-4b81-bafb-0333d7a2afaf"
+					(reference "TP5")
 					(unit 1)
 				)
 			)
@@ -10282,8 +10069,8 @@
 		(in_bom no)
 		(on_board no)
 		(dnp no)
-		(uuid "ee24ef40-dddb-4f14-85b7-a2eba9f16e8f")
-		(property "Reference" "#PWR040"
+		(uuid "b5ddc1fb-7c3b-474e-84a5-1634305a082e")
+		(property "Reference" "#PWR038"
 			(at 38.1 246.38 0)
 			(hide yes)
 			(effects (font (size 1.27 1.27)))
@@ -10308,12 +10095,12 @@
 			(effects (font (size 1.27 1.27)))
 		)
 		(pin "1"
-			(uuid "865e565b-6074-40b1-8ba5-3d1e67b7a48d")
+			(uuid "95b69026-f926-49d4-a716-2787da75791c")
 		)
 		(instances
 			(project "JaisorEsc"
 				(path "/13dbba17-ca3b-4b81-bafb-0333d7a2afaf"
-					(reference "#PWR040")
+					(reference "#PWR038")
 					(unit 1)
 				)
 			)
@@ -10327,8 +10114,8 @@
 		(in_bom no)
 		(on_board no)
 		(dnp no)
-		(uuid "bf246ab9-6f3c-45ab-9028-cd9692f527c7")
-		(property "Reference" "#PWR041"
+		(uuid "bdbf5c80-959b-4e52-83fe-5c8a7bd7e3aa")
+		(property "Reference" "#PWR039"
 			(at 53.34 243.84 0)
 			(hide yes)
 			(effects (font (size 1.27 1.27)))
@@ -10353,12 +10140,12 @@
 			(effects (font (size 1.27 1.27)))
 		)
 		(pin "1"
-			(uuid "5c00edff-2832-44e9-919e-b5c4f4833565")
+			(uuid "d2405d21-7765-4878-b883-12a111d49a69")
 		)
 		(instances
 			(project "JaisorEsc"
 				(path "/13dbba17-ca3b-4b81-bafb-0333d7a2afaf"
-					(reference "#PWR041")
+					(reference "#PWR039")
 					(unit 1)
 				)
 			)
@@ -10486,8 +10273,8 @@
 		(in_bom no)
 		(on_board no)
 		(dnp no)
-		(uuid "41f14f49-5ffd-4a2b-9c4e-21d7f35b89d7")
-		(property "Reference" "#PWR042"
+		(uuid "ee24ef40-dddb-4f14-85b7-a2eba9f16e8f")
+		(property "Reference" "#PWR040"
 			(at 81.28 241.3 0)
 			(hide yes)
 			(effects (font (size 1.27 1.27)))
@@ -10512,12 +10299,12 @@
 			(effects (font (size 1.27 1.27)))
 		)
 		(pin "1"
-			(uuid "589cf984-d5d7-4c71-aca5-ac3ad7c60c78")
+			(uuid "865e565b-6074-40b1-8ba5-3d1e67b7a48d")
 		)
 		(instances
 			(project "JaisorEsc"
 				(path "/13dbba17-ca3b-4b81-bafb-0333d7a2afaf"
-					(reference "#PWR042")
+					(reference "#PWR040")
 					(unit 1)
 				)
 			)
@@ -10746,8 +10533,8 @@
 		(in_bom no)
 		(on_board no)
 		(dnp no)
-		(uuid "8eeb9604-3b6d-4f10-a1c1-17965bb40ec0")
-		(property "Reference" "#PWR043"
+		(uuid "bf246ab9-6f3c-45ab-9028-cd9692f527c7")
+		(property "Reference" "#PWR041"
 			(at 76.2 218.44 0)
 			(hide yes)
 			(effects (font (size 1.27 1.27)))
@@ -10772,12 +10559,12 @@
 			(effects (font (size 1.27 1.27)))
 		)
 		(pin "1"
-			(uuid "a56660c8-03e4-4fc2-8445-d7c206c60d29")
+			(uuid "5c00edff-2832-44e9-919e-b5c4f4833565")
 		)
 		(instances
 			(project "JaisorEsc"
 				(path "/13dbba17-ca3b-4b81-bafb-0333d7a2afaf"
-					(reference "#PWR043")
+					(reference "#PWR041")
 					(unit 1)
 				)
 			)
@@ -10791,8 +10578,8 @@
 		(in_bom no)
 		(on_board no)
 		(dnp no)
-		(uuid "18e86146-394b-48fc-8c6c-0c4d439d4cb9")
-		(property "Reference" "#PWR044"
+		(uuid "41f14f49-5ffd-4a2b-9c4e-21d7f35b89d7")
+		(property "Reference" "#PWR042"
 			(at 96.52 218.44 0)
 			(hide yes)
 			(effects (font (size 1.27 1.27)))
@@ -10817,12 +10604,12 @@
 			(effects (font (size 1.27 1.27)))
 		)
 		(pin "1"
-			(uuid "b15efea6-8445-401c-afc2-1fcb3e559ca8")
+			(uuid "589cf984-d5d7-4c71-aca5-ac3ad7c60c78")
 		)
 		(instances
 			(project "JaisorEsc"
 				(path "/13dbba17-ca3b-4b81-bafb-0333d7a2afaf"
-					(reference "#PWR044")
+					(reference "#PWR042")
 					(unit 1)
 				)
 			)
@@ -10836,8 +10623,8 @@
 		(in_bom no)
 		(on_board no)
 		(dnp no)
-		(uuid "9f3f15a6-f8ad-4663-9450-f5710f29764e")
-		(property "Reference" "#PWR045"
+		(uuid "8eeb9604-3b6d-4f10-a1c1-17965bb40ec0")
+		(property "Reference" "#PWR043"
 			(at 116.84 218.44 0)
 			(hide yes)
 			(effects (font (size 1.27 1.27)))
@@ -10862,12 +10649,12 @@
 			(effects (font (size 1.27 1.27)))
 		)
 		(pin "1"
-			(uuid "628894d5-8076-4e83-90e3-34e6e8e2facc")
+			(uuid "a56660c8-03e4-4fc2-8445-d7c206c60d29")
 		)
 		(instances
 			(project "JaisorEsc"
 				(path "/13dbba17-ca3b-4b81-bafb-0333d7a2afaf"
-					(reference "#PWR045")
+					(reference "#PWR043")
 					(unit 1)
 				)
 			)
@@ -11241,8 +11028,8 @@
 		(in_bom no)
 		(on_board no)
 		(dnp no)
-		(uuid "775fe287-fcad-4c20-bc46-670417c93b95")
-		(property "Reference" "#PWR046"
+		(uuid "18e86146-394b-48fc-8c6c-0c4d439d4cb9")
+		(property "Reference" "#PWR044"
 			(at 172.72 246.38 0)
 			(hide yes)
 			(effects (font (size 1.27 1.27)))
@@ -11267,12 +11054,12 @@
 			(effects (font (size 1.27 1.27)))
 		)
 		(pin "1"
-			(uuid "0b156948-899d-47be-a2ec-0705dea3ca95")
+			(uuid "b15efea6-8445-401c-afc2-1fcb3e559ca8")
 		)
 		(instances
 			(project "JaisorEsc"
 				(path "/13dbba17-ca3b-4b81-bafb-0333d7a2afaf"
-					(reference "#PWR046")
+					(reference "#PWR044")
 					(unit 1)
 				)
 			)
@@ -11286,8 +11073,8 @@
 		(in_bom no)
 		(on_board no)
 		(dnp no)
-		(uuid "fbe95f25-3812-4365-8751-9040160004b6")
-		(property "Reference" "#PWR047"
+		(uuid "9f3f15a6-f8ad-4663-9450-f5710f29764e")
+		(property "Reference" "#PWR045"
 			(at 187.96 243.84 0)
 			(hide yes)
 			(effects (font (size 1.27 1.27)))
@@ -11312,12 +11099,12 @@
 			(effects (font (size 1.27 1.27)))
 		)
 		(pin "1"
-			(uuid "721df754-0bf4-4442-b5dc-c55d4714faf7")
+			(uuid "628894d5-8076-4e83-90e3-34e6e8e2facc")
 		)
 		(instances
 			(project "JaisorEsc"
 				(path "/13dbba17-ca3b-4b81-bafb-0333d7a2afaf"
-					(reference "#PWR047")
+					(reference "#PWR045")
 					(unit 1)
 				)
 			)
@@ -11445,8 +11232,8 @@
 		(in_bom no)
 		(on_board no)
 		(dnp no)
-		(uuid "5c29ced2-345c-4f47-9b7f-137607d08fdf")
-		(property "Reference" "#PWR048"
+		(uuid "775fe287-fcad-4c20-bc46-670417c93b95")
+		(property "Reference" "#PWR046"
 			(at 215.9 241.3 0)
 			(hide yes)
 			(effects (font (size 1.27 1.27)))
@@ -11471,12 +11258,12 @@
 			(effects (font (size 1.27 1.27)))
 		)
 		(pin "1"
-			(uuid "05df2fa1-faa2-4789-8014-fabf6df251cc")
+			(uuid "0b156948-899d-47be-a2ec-0705dea3ca95")
 		)
 		(instances
 			(project "JaisorEsc"
 				(path "/13dbba17-ca3b-4b81-bafb-0333d7a2afaf"
-					(reference "#PWR048")
+					(reference "#PWR046")
 					(unit 1)
 				)
 			)
@@ -11705,8 +11492,8 @@
 		(in_bom no)
 		(on_board no)
 		(dnp no)
-		(uuid "9312a5d1-f394-4cf1-89d2-20a26aea88d1")
-		(property "Reference" "#PWR049"
+		(uuid "fbe95f25-3812-4365-8751-9040160004b6")
+		(property "Reference" "#PWR047"
 			(at 210.82 218.44 0)
 			(hide yes)
 			(effects (font (size 1.27 1.27)))
@@ -11731,12 +11518,12 @@
 			(effects (font (size 1.27 1.27)))
 		)
 		(pin "1"
-			(uuid "ae3c74b2-23df-45e6-af05-ba74ad1ce2ff")
+			(uuid "721df754-0bf4-4442-b5dc-c55d4714faf7")
 		)
 		(instances
 			(project "JaisorEsc"
 				(path "/13dbba17-ca3b-4b81-bafb-0333d7a2afaf"
-					(reference "#PWR049")
+					(reference "#PWR047")
 					(unit 1)
 				)
 			)
@@ -11750,8 +11537,8 @@
 		(in_bom no)
 		(on_board no)
 		(dnp no)
-		(uuid "af806c91-e13b-4f9e-a032-d82f92b9a6c0")
-		(property "Reference" "#PWR050"
+		(uuid "5c29ced2-345c-4f47-9b7f-137607d08fdf")
+		(property "Reference" "#PWR048"
 			(at 231.14 218.44 0)
 			(hide yes)
 			(effects (font (size 1.27 1.27)))
@@ -11776,12 +11563,12 @@
 			(effects (font (size 1.27 1.27)))
 		)
 		(pin "1"
-			(uuid "defdbc22-f0ca-4d54-8359-626bd301746c")
+			(uuid "05df2fa1-faa2-4789-8014-fabf6df251cc")
 		)
 		(instances
 			(project "JaisorEsc"
 				(path "/13dbba17-ca3b-4b81-bafb-0333d7a2afaf"
-					(reference "#PWR050")
+					(reference "#PWR048")
 					(unit 1)
 				)
 			)
@@ -11795,8 +11582,8 @@
 		(in_bom no)
 		(on_board no)
 		(dnp no)
-		(uuid "dee6d01b-9593-48a3-b8b5-c73d11b317b5")
-		(property "Reference" "#PWR051"
+		(uuid "9312a5d1-f394-4cf1-89d2-20a26aea88d1")
+		(property "Reference" "#PWR049"
 			(at 251.46 218.44 0)
 			(hide yes)
 			(effects (font (size 1.27 1.27)))
@@ -11821,12 +11608,12 @@
 			(effects (font (size 1.27 1.27)))
 		)
 		(pin "1"
-			(uuid "480ffc6f-dd11-48d3-931f-25a2fc19a87a")
+			(uuid "ae3c74b2-23df-45e6-af05-ba74ad1ce2ff")
 		)
 		(instances
 			(project "JaisorEsc"
 				(path "/13dbba17-ca3b-4b81-bafb-0333d7a2afaf"
-					(reference "#PWR051")
+					(reference "#PWR049")
 					(unit 1)
 				)
 			)
@@ -12200,8 +11987,8 @@
 		(in_bom no)
 		(on_board no)
 		(dnp no)
-		(uuid "7addc4ec-eff5-4690-a00c-feb99c343c2e")
-		(property "Reference" "#PWR052"
+		(uuid "af806c91-e13b-4f9e-a032-d82f92b9a6c0")
+		(property "Reference" "#PWR050"
 			(at 307.34 246.38 0)
 			(hide yes)
 			(effects (font (size 1.27 1.27)))
@@ -12226,12 +12013,12 @@
 			(effects (font (size 1.27 1.27)))
 		)
 		(pin "1"
-			(uuid "e7f90d5a-e11b-402a-829a-e6a3bf6aa577")
+			(uuid "defdbc22-f0ca-4d54-8359-626bd301746c")
 		)
 		(instances
 			(project "JaisorEsc"
 				(path "/13dbba17-ca3b-4b81-bafb-0333d7a2afaf"
-					(reference "#PWR052")
+					(reference "#PWR050")
 					(unit 1)
 				)
 			)
@@ -12245,8 +12032,8 @@
 		(in_bom no)
 		(on_board no)
 		(dnp no)
-		(uuid "e3920dd9-7546-4cef-af34-2e877d1c858d")
-		(property "Reference" "#PWR053"
+		(uuid "dee6d01b-9593-48a3-b8b5-c73d11b317b5")
+		(property "Reference" "#PWR051"
 			(at 322.58 243.84 0)
 			(hide yes)
 			(effects (font (size 1.27 1.27)))
@@ -12271,12 +12058,12 @@
 			(effects (font (size 1.27 1.27)))
 		)
 		(pin "1"
-			(uuid "e7c36ae8-5d7f-49ef-b10e-cba47e51ffba")
+			(uuid "480ffc6f-dd11-48d3-931f-25a2fc19a87a")
 		)
 		(instances
 			(project "JaisorEsc"
 				(path "/13dbba17-ca3b-4b81-bafb-0333d7a2afaf"
-					(reference "#PWR053")
+					(reference "#PWR051")
 					(unit 1)
 				)
 			)
@@ -12404,8 +12191,8 @@
 		(in_bom no)
 		(on_board no)
 		(dnp no)
-		(uuid "215f90ca-5329-49fc-ab83-1a564849f8d4")
-		(property "Reference" "#PWR054"
+		(uuid "7addc4ec-eff5-4690-a00c-feb99c343c2e")
+		(property "Reference" "#PWR052"
 			(at 350.52 241.3 0)
 			(hide yes)
 			(effects (font (size 1.27 1.27)))
@@ -12430,12 +12217,12 @@
 			(effects (font (size 1.27 1.27)))
 		)
 		(pin "1"
-			(uuid "f1ac79e9-357c-48e2-945c-c451a8bb6bda")
+			(uuid "e7f90d5a-e11b-402a-829a-e6a3bf6aa577")
 		)
 		(instances
 			(project "JaisorEsc"
 				(path "/13dbba17-ca3b-4b81-bafb-0333d7a2afaf"
-					(reference "#PWR054")
+					(reference "#PWR052")
 					(unit 1)
 				)
 			)
@@ -12664,8 +12451,8 @@
 		(in_bom no)
 		(on_board no)
 		(dnp no)
-		(uuid "02e24bbf-79c1-4517-97a7-a9df1cd01850")
-		(property "Reference" "#PWR055"
+		(uuid "e3920dd9-7546-4cef-af34-2e877d1c858d")
+		(property "Reference" "#PWR053"
 			(at 345.44 218.44 0)
 			(hide yes)
 			(effects (font (size 1.27 1.27)))
@@ -12690,12 +12477,12 @@
 			(effects (font (size 1.27 1.27)))
 		)
 		(pin "1"
-			(uuid "f00f6fda-73cb-42c1-b573-79e19a443574")
+			(uuid "e7c36ae8-5d7f-49ef-b10e-cba47e51ffba")
 		)
 		(instances
 			(project "JaisorEsc"
 				(path "/13dbba17-ca3b-4b81-bafb-0333d7a2afaf"
-					(reference "#PWR055")
+					(reference "#PWR053")
 					(unit 1)
 				)
 			)
@@ -12709,8 +12496,8 @@
 		(in_bom no)
 		(on_board no)
 		(dnp no)
-		(uuid "ef8fd059-bba3-4475-b2dc-dd4ec19ae699")
-		(property "Reference" "#PWR056"
+		(uuid "215f90ca-5329-49fc-ab83-1a564849f8d4")
+		(property "Reference" "#PWR054"
 			(at 365.76 218.44 0)
 			(hide yes)
 			(effects (font (size 1.27 1.27)))
@@ -12735,12 +12522,12 @@
 			(effects (font (size 1.27 1.27)))
 		)
 		(pin "1"
-			(uuid "6cc0efd7-706f-4418-88a2-241be67ae2da")
+			(uuid "f1ac79e9-357c-48e2-945c-c451a8bb6bda")
 		)
 		(instances
 			(project "JaisorEsc"
 				(path "/13dbba17-ca3b-4b81-bafb-0333d7a2afaf"
-					(reference "#PWR056")
+					(reference "#PWR054")
 					(unit 1)
 				)
 			)
@@ -12754,8 +12541,8 @@
 		(in_bom no)
 		(on_board no)
 		(dnp no)
-		(uuid "44c4b8c6-0603-46fa-b2a3-339cdb001c9a")
-		(property "Reference" "#PWR057"
+		(uuid "02e24bbf-79c1-4517-97a7-a9df1cd01850")
+		(property "Reference" "#PWR055"
 			(at 386.08 218.44 0)
 			(hide yes)
 			(effects (font (size 1.27 1.27)))
@@ -12780,12 +12567,12 @@
 			(effects (font (size 1.27 1.27)))
 		)
 		(pin "1"
-			(uuid "bfa616af-6d47-412c-a32b-4f5243142200")
+			(uuid "f00f6fda-73cb-42c1-b573-79e19a443574")
 		)
 		(instances
 			(project "JaisorEsc"
 				(path "/13dbba17-ca3b-4b81-bafb-0333d7a2afaf"
-					(reference "#PWR057")
+					(reference "#PWR055")
 					(unit 1)
 				)
 			)

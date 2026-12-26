@@ -30,10 +30,10 @@ footprint("Infineon_PG-TSON-8-4_3.3x3.3mm", "Infineon PG-TSON-8-4 source-down po
 ], [-1.75, -2, 1.75, 2], [-1.65, -1.65, 1.65, 1.65], 2.6);
 const solder = (name, w, h, extra = [], m = 0.1) => footprint(name, `Wire solder pad ${w} x ${h} mm`, [{ n: 1, x: 0, y: 0, w, h, l: CU, rr: 0.08, solid: 1 }, ...extra], [-w / 2 - m, -h / 2 - m, w / 2 + m, h / 2 + m], [-w / 2, -h / 2, w / 2, h / 2], h / 2 + 0.6);
 solder("Pad_Battery_4.2x6.7mm", 4.2, 6.7);
-solder("Pad_2.6x2.6mm", 2.6, 2.6);
 solder("Pad_1.5x1.9mm", 1.5, 1.9);
 // Motor pad: full size on top, 2.2 mm deep on the bottom at the board edge (+X side).
 solder("Pad_Motor_3.75x4.3mm", 3.75, 4.3, [{ n: 1, x: 0.775, y: 0, w: 2.2, h: 4.3, l: ["B.Cu", "B.Mask"], rr: 0.08, solid: 1 }], 0);
 // Shunt: Yezhan ASR-S-3 (2512) land pattern from its datasheet: 7.0 overall, 3.4 wide, 1.8 long pads.
 footprint("R_Shunt_2512_Yezhan_ASR", "2512 metal alloy current shunt, Yezhan ASR-S-3 recommended land pattern", [-2.6, 2.6].map((x, i) => ({ n: i + 1, x, y: 0, w: 1.8, h: 3.4, l: ["F.Cu", "F.Mask", "F.Paste"], solid: 1 })), [-3.6, -1.8, 3.6, 1.8], [-3.15, -1.55, 3.15, 1.55], 2.4);
 footprint("TestPad_0.9x0.9mm", "Bare test pad 0.9 mm", [{ n: 1, x: 0, y: 0, w: 0.9, h: 0.9, l: CU, rr: 0.25 }], [-0.55, -0.55, 0.55, 0.55], [-0.45, -0.45, 0.45, 0.45], 1.1);
+footprint("TestPad_1.4x1.9mm", "Bare power contact for a programming jig, 1.4 x 1.9 mm", [{ n: 1, x: 0, y: 0, w: 1.4, h: 1.9, l: CU, rr: 0.15, solid: 1 }], [-0.8, -1.05, 0.8, 1.05], [-0.7, -0.95, 0.7, 0.95], 1.6);

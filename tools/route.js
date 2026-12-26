@@ -96,7 +96,6 @@ for (const [ph, h, l, j] of [["A", 1, 2, 6], ["B", 3, 4, 7], ["C", 5, 6, 8]]) {
   k += fillVias(net, [m[0], m[1], m[2], m[3]], 0.65);
   rep[net] = k;
 }
-rep.CAPp = fillVias("/VM", box("J9", 1)[0].box, 0.95); rep.CAPn = fillVias("GND", box("J10", 1)[0].box, 0.95);
 rep.BATn = fillVias("GND", box("J2", 1)[0].box, 1.1); rep.RS = fillVias("/VM", box("RS1", 2)[0].box, 0.6);
 for (const c of [21, 22, 23, 25, 26, 27, 29, 30, 31]) { rep["C" + c] = fillVias("/VM", box("C" + c, 1)[0].box, 0.45, 0.19) + "/" + fillVias("GND", box("C" + c, 2)[0].box, 0.45, 0.19); }
 for (const [r, p] of [["U3", 29], ["U5", 25], ["U2", 7]]) rep[r] = fillVias("GND", box(r, p)[0].box, r === "U2" ? 0.6 : 0.85);

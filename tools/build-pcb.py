@@ -52,16 +52,47 @@ def pt(x, y):
     return pcbnew.VECTOR2I(mm(ORIGIN[0] + x), mm(ORIGIN[1] + y))
 
 
-def text(board, s, x, y, h, back=False, bold=0.13, rot=0):
+def text(board, s, x, y, h, back=False, bold=0.13, rot=0, w=None):
     t = pcbnew.PCB_TEXT(board)
     t.SetText(s)
     t.SetLayer(pcbnew.B_SilkS if back else pcbnew.F_SilkS)
-    t.SetTextSize(pcbnew.VECTOR2I(mm(h), mm(h)))
+    t.SetTextSize(pcbnew.VECTOR2I(mm(w or h), mm(h)))
     t.SetTextThickness(mm(bold))
     t.SetMirrored(back)
     t.SetTextAngleDegrees(rot)
     t.SetPosition(pt(x, y))
     board.Add(t)
+
+
+def logo(board, x, y, w):  # top left corner and width in mm; artwork in tools/logo.json
+    art = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "logo.json")))
+    x0, y0, x1, y1 = art["box"]
+    k = w / (x1 - x0)
+    m = 503 / 107.616  # the mark is 503 px wide in the logo, 107.616 units in its own drawing
+    at = lambda q: pt(x + (q[0] - x0) * k, y + (q[1] - y0) * k)
+    group = pcbnew.PCB_GROUP(board); group.SetName("Jaisor Gadgets logo"); board.Add(group)
+
+    def add(s, width):
+        s.SetLayer(pcbnew.F_SilkS); s.SetWidth(mm(width)); board.Add(s); group.AddItem(s)
+
+    for p in art["polys"]:
+        px = lambda q: (x0 + q[0] * m, y0 + q[1] * m) if p.get("mark") else q
+        ps = pcbnew.SHAPE_POLY_SET(); ps.NewOutline()
+        for q in p["pts"]:
+            ps.Append(at(px(q)))
+        if "hole" in p:
+            h = pcbnew.SHAPE_LINE_CHAIN()
+            for q in p["hole"]:
+                h.Append(at(px(q)))
+            h.SetClosed(True); ps.AddHole(h); ps.Fracture()
+        s = pcbnew.PCB_SHAPE(board, pcbnew.SHAPE_T_POLY); s.SetPolyShape(ps); s.SetFilled(True); add(s, 0)
+    g = art["gadgets"]; st = g["stroke"]
+    for i, letter in enumerate(g["letters"]):
+        lx = g["x0"] + i * (g["x1"] - g["x0"] - g["w"]) / (len(g["letters"]) - 1) + st / 2
+        q = lambda c: at((lx + c[0] * (g["w"] - st), g["y0"] + st / 2 + c[1] * (g["y1"] - g["y0"] - st)))
+        for line in letter:
+            for a, b in zip(line, line[1:]):
+                s = pcbnew.PCB_SHAPE(board, pcbnew.SHAPE_T_SEGMENT); s.SetStart(q(a)); s.SetEnd(q(b)); add(s, st * k)
 
 
 def outline(board):
@@ -89,7 +120,7 @@ def main():
     nc.SetClearance(mm(CLEAR)); nc.SetTrackWidth(mm(0.16)); nc.SetViaDiameter(mm(VIA[0])); nc.SetViaDrill(mm(VIA[1]))
     ds.SetAuxOrigin(pt(0, H))  # Gerber, drill and placement files share the lower left corner as origin
     tb = board.GetTitleBlock()
-    tb.SetTitle("JaisorEsc - single-motor AM32 ESC, 3-6S, 50 A"); tb.SetRevision("0.2"); tb.SetDate("2026-12-25"); tb.SetCompany("JaisorGadgets")
+    tb.SetTitle("JaisorEsc - single-motor AM32 ESC, 3-6S, 50 A"); tb.SetRevision("0.1"); tb.SetDate("2026-12-26"); tb.SetCompany("JaisorGadgets")
     tb.SetComment(0, "6 layers, 2 oz copper on all layers, 0.2 mm vias filled and capped (via-in-pad)")
 
     fps = {}
@@ -172,6 +203,7 @@ def main():
         v = pcbnew.PCB_VIA(board)
         v.SetPosition(pt(x, y)); v.SetViaType(pcbnew.VIATYPE_THROUGH); v.SetLayerPair(pcbnew.F_Cu, pcbnew.B_Cu)
         v.SetWidth(mm(VIA[0])); v.SetDrill(mm(VIA[1])); v.SetNet(nets[net]); board.Add(v)
+        v.SetFillingMode(pcbnew.FILLING_MODE_FILLED); v.SetCappingMode(pcbnew.CAPPING_MODE_CAPPED)  # as ordered
     for net, layers, prio, poly in ZONES:
         for l in layers:
             z = pcbnew.ZONE(board)
@@ -184,6 +216,8 @@ def main():
             board.Add(z)
     for args in lay.get("text", []):
         text(board, **args)
+    if "logo" in lay:
+        logo(board, **lay["logo"])
     outline(board)
     pcbnew.ZONE_FILLER(board).Fill(board.Zones())
     pcbnew.SaveBoard(path, board)

@@ -185,7 +185,7 @@ const FP = {
   r: "Resistor_SMD:R_0402_1005Metric", r2: "Resistor_SMD:R_0201_0603Metric", sh: "JaisorEsc:R_Shunt_2512_Yezhan_ASR",
   c4: "Capacitor_SMD:C_0402_1005Metric", c2: "Capacitor_SMD:C_0201_0603Metric", c6: "Capacitor_SMD:C_0603_1608Metric", c8: "Capacitor_SMD:C_0805_2012Metric",
   c12: "Capacitor_SMD:C_1206_3216Metric",
-  pad: "JaisorEsc:Pad_Battery_4.2x6.7mm", padM: "JaisorEsc:Pad_Motor_3.75x4.3mm", padC: "JaisorEsc:Pad_2.6x2.6mm", padS: "JaisorEsc:Pad_1.5x1.9mm", tp: "JaisorEsc:TestPad_0.9x0.9mm",
+  pad: "JaisorEsc:Pad_Battery_4.2x6.7mm", padM: "JaisorEsc:Pad_Motor_3.75x4.3mm", padS: "JaisorEsc:Pad_1.5x1.9mm", tp: "JaisorEsc:TestPad_0.9x0.9mm", tpP: "JaisorEsc:TestPad_1.4x1.9mm",
 };
 const n = { R: 0, C: 0, TP: 0 };
 const res = (v, at, o = {}) => byPin("R" + ++n.R, "Device:R", "1", at, { value: v, fp: FP.r, ...o });
@@ -200,17 +200,15 @@ const J1 = pad("J1", "BAT+", P(25.4, Y1), { mirror: true });
 const J2 = pad("J2", "BAT-", P(25.4, Y1 + 15.24), { mirror: true });
 gnd(wire(J2.pin("1"), off(J2.pin("1"), 5.08), off(J2.pin("1"), 5.08, 2.54)));
 flag(J2.pin("1"));
-const RS = byPin("RS1", "Device:R", "1", P(40.64, Y1), { rot: 90, value: "0.2m 1% 6W", mpn: "ASR-S-3-0.2F", fp: FP.sh, lcsc: "C695806", desc: "Current shunt; route Kelvin sense traces from the inner pad edges" });
+const RS = byPin("RS1", "Device:R", "1", P(66.04, Y1), { rot: 90, value: "0.2m 1% 6W", mpn: "ASR-S-3-0.2F", fp: FP.sh, lcsc: "C695806", desc: "Current shunt; route Kelvin sense traces from the inner pad edges" });
 wire(J1.pin("1"), RS.pin("1")); lab("VBAT", P(30.48, Y1));
 const Y1end = 190.5;
-const D1 = byPin("D1", "Device:D_Zener", "1", P(66.04, Y1), { rot: 270, value: "SMF26A", fp: "Diode_SMD:D_SOD-123F", mpn: "SMF26A", desc: "200 W unidirectional TVS, 26 V standoff, SOD-123FL" });
+const D1 = byPin("D1", "Device:D_Zener", "1", P(91.44, Y1), { rot: 270, value: "SMF26A", fp: "Diode_SMD:D_SOD-123F", mpn: "SMF26A", desc: "200 W unidirectional TVS, 26 V standoff, SOD-123FL" });
 gnd(D1.pin("2"));
-const cp = (x) => { const c = byPin("C" + ++n.C, "Device:C_Polarized", "1", P(x, Y1), { value: "470u 35V", fp: " ", offBoard: true, mpn: "EEU-FR1V471", desc: "Low-impedance electrolytic 10x16 mm, wired to the CAP+ / CAP- pads; shortest possible leads" }); gnd(c.pin("2")); };
-cp(88.9); cp(111.76);
-const J9 = pad("J9", "CAP+", P(149.86, Y1 + 10.16), { fp: FP.padC }), J10 = pad("J10", "CAP-", P(149.86, Y1 + 20.32), { fp: FP.padC });
-wire(P(144.78, Y1), P(144.78, Y1 + 10.16), J9.pin("1")); gnd(wire(J10.pin("1"), P(144.78, Y1 + 20.32), P(144.78, Y1 + 22.86)));
-text(163.83, 35.56, "C1 and C2 mount off the board,\\nsoldered to CAP+ and CAP-.");
-wire(RS.pin("2"), P(Y1end, Y1)); lab("VM", P(53.34, Y1)); lab("VM", P(Y1end, Y1));
+// C1 is off the board, across the battery pads. C2 is not used; the later numbers stay as they were.
+{ const c = byPin("C" + ++n.C, "Device:C_Polarized", "1", P(43.18, Y1), { value: "1000u 35V low-ESR", fp: " ", offBoard: true, desc: "Low-ESR electrolytic, soldered across BAT+ / BAT- at the ESC with short leads; or two 470 uF 35 V (EEU-FR1V471) in parallel" }); gnd(c.pin("2")); n.C++; }
+text(114.3, 35.56, "C1 mounts off the board, soldered across\\nBAT+ and BAT- together with the battery leads.");
+wire(RS.pin("2"), P(Y1end, Y1)); lab("VM", P(78.74, Y1)); lab("VM", P(Y1end, Y1));
 
 // ---------- 2. current and voltage sense ----------
 box(210.82, 12.7, 410.21, 58.42, "2. CURRENT SENSE 20 mV/A  +  VOLTAGE SENSE 11:1");
@@ -316,9 +314,9 @@ box(210.82, 144.78, 410.21, 195.58, "7. SIGNAL PAD (BIDIRECTIONAL DSHOT + EXTEND
   };
   io("J3", "SIG", "DSHOT", 157.48, "220", "D2"); 
   const g = pad("J5", "SIG_GND", P(292.1, 157.48), { mirror: true, fp: FP.padS }); gnd(wire(g.pin("1"), off(g.pin("1"), 5.08), off(g.pin("1"), 5.08, 2.54)));
-  [["SWDIO", 1], ["SWCLK", 1], ["NRST", 1], ["+3V3", 0]].forEach(([nm, l], i) => {
+  [["SWDIO", 1], ["SWCLK", 1], ["NRST", 1], ["+3V3", 0], ["VM", 1]].forEach(([nm, l], i) => {
     const x = 325.12 + i * 15.24, y = 165.1;
-    place("TP" + ++n.TP, "Connector:TestPoint", x, y, { value: nm, fp: FP.tp, noBom: true, tp: true });
+    place("TP" + ++n.TP, "Connector:TestPoint", x, y, { value: nm, fp: nm === "VM" ? FP.tpP : FP.tp, noBom: true, tp: true });
     if (l) { wire(P(x, y), P(x, y + 5.08)); lab(nm, P(x, y + 5.08), 270); } else if (nm === "GND") gnd(P(x, y)); else { wire(P(x, y), P(x, y + 5.08), P(x + 5.08, y + 5.08)); pwr("+3V3", P(x + 5.08, y + 5.08)); }
   });
 }
@@ -351,10 +349,10 @@ PH.forEach((h, i) => {
 text(12.7, 255.27, [
   "NOTES",
   "1. Target 50 A WITH prop airflow. Each FET is rated 205 A at a 25 C case but 31 A on a bare PCB in still air. Verify thermally on the real board.",
-  "2. C1/C2 are required. They carry the PWM ripple current; solder them to CAP+ / CAP- with the shortest possible leads. Do not fly without them.",
+  "2. C1 is required. Solder it across BAT+ / BAT- on the ESC with the shortest possible leads, not at the battery. Do not fly without it.",
   "3. Place the 2x 10u + 100n of each half bridge directly at its FET pair (VM to low-side source). This loop sets the switching spike.",
   "4. Snubbers (2.2 ohm + 2.2n) and 10 ohm gate resistors are starting values. Tune on the bench with a scope; FET limit is 40 V.",
-  "5. D1 is a small 200 W TVS: it clips brief battery-lead spikes only and does not replace C1/C2. No reverse-polarity protection.",
+  "5. D1 is a small 200 W TVS: it clips brief battery-lead spikes only and does not replace C1. No reverse-polarity protection.",
   "6. RS1: Kelvin sense. INA280A3 = 100 V/V x 0.2 mohm = 20 mV/A, full scale 165 A. Divider 110k/10k = 11.0 (AM32 value 110).",
   "7. Pins match the stock AM32 AT32DEV_F421 target. RPM, current, voltage and temperature return over DShot on the SIG pad.",
   "8. +10V = 0.8 V x (1 + 100k/8.66k) = 10.04 V. Falls to about 9.5 V at 9.9 V input; the driver needs 8 V minimum, so no 2S.",
@@ -420,7 +418,7 @@ function emit(p) {
 }
 const JU = { 0: "left bottom", 90: "left bottom", 180: "right bottom", 270: "right bottom" };
 fs.writeFileSync(path.join(PROJ, NAME + ".kicad_sch"), [
-  `(kicad_sch\n\t(version 20260306)\n\t(generator "eeschema")\n\t(generator_version "10.0")\n\t(uuid "${sheet}")\n\t(paper "A3")\n\t(title_block\n\t\t(title "JaisorEsc - single-motor AM32 ESC, 3-6S, 50 A")\n\t\t(date "2026-12-25")\n\t\t(rev "0.2")\n\t\t(company "JaisorGadgets")\n\t\t(comment 1 "Unbuilt draft: review and bench-test before use")\n\t)\n\t(lib_symbols\n${Object.values(SYMS).map((s) => "\t\t" + s.text.replace(/\n/g, "\n\t")).join("\n")}\n\t)`,
+  `(kicad_sch\n\t(version 20260306)\n\t(generator "eeschema")\n\t(generator_version "10.0")\n\t(uuid "${sheet}")\n\t(paper "A3")\n\t(title_block\n\t\t(title "JaisorEsc - single-motor AM32 ESC, 3-6S, 50 A")\n\t\t(date "2026-12-26")\n\t\t(rev "0.1")\n\t\t(company "JaisorGadgets")\n\t\t(comment 1 "Unbuilt draft: review and bench-test before use")\n\t)\n\t(lib_symbols\n${Object.values(SYMS).map((s) => "\t\t" + s.text.replace(/\n/g, "\n\t")).join("\n")}\n\t)`,
   ...BOXES.map(([a, b, c, d]) => `\t(rectangle\n\t\t(start ${a} ${b})\n\t\t(end ${c} ${d})\n\t\t(stroke (width 0) (type dash))\n\t\t(fill (type none))\n\t\t(uuid "${uuid(`box/${a},${b}`)}")\n\t)`),
   ...JUNCTIONS.map((q) => `\t(junction\n\t\t(at ${q.x} ${q.y})\n\t\t(diameter 0)\n\t\t(color 0 0 0 0)\n\t\t(uuid "${uuid("junction/" + key(q))}")\n\t)`),
   ...NCS.map((q) => `\t(no_connect\n\t\t(at ${q.x} ${q.y})\n\t\t(uuid "${uuid("nc/" + key(q))}")\n\t)`),

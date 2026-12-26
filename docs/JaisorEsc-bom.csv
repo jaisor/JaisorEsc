@@ -1,5 +1,5 @@
 "Refs","Value","Footprint","Qty","MPN","LCSC","Description"
-"C1,C2","470u 35V","","2","EEU-FR1V471","","Low-impedance electrolytic 10x16 mm, wired to the CAP+ / CAP- pads; shortest possible leads"
+"C1","1000u 35V low-ESR","","1","","","Low-ESR electrolytic, soldered across BAT+ / BAT- at the ESC with short leads; or two 470 uF 35 V (EEU-FR1V471) in parallel"
 "C3,C4,C5,C13,C15","100n","Capacitor_SMD:C_0201_0603Metric","5","GRM033Z71C104KE14D","C668346","Unpolarized capacitor"
 "C6","4.7u 50V","Capacitor_SMD:C_0805_2012Metric","1","GRM21BZ71H475KE15L","C437557","Unpolarized capacitor"
 "C7,C23,C27,C31","100n 50V","Capacitor_SMD:C_0402_1005Metric","4","CL05B104KB54PNC","C307331","Unpolarized capacitor"
