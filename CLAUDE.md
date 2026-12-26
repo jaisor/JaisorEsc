@@ -15,6 +15,8 @@ v0.1, still in design: schematic and routed board complete. ERC 0, DRC 0, 0 unco
 
 **Version:** stays at 0.1 for every change until the user says to bump it, and to what. That covers the silkscreen, title blocks, docs and output folder. Older commits mention v0.2; that number was dropped.
 
+**Licence:** the repo is public. `LICENSE` is CERN-OHL-P-2.0 for the hardware and documentation, `tools/LICENSE` is MIT for the scripts, same as the user's other boards. Copyright holder: Jordan Marinov (JaisorGadgets), 2026. The Jaisor Gadgets name and logo are excluded. Start new scripts with an `SPDX-License-Identifier: MIT` line, and don't commit third-party data.
+
 ## Rules that aren't obvious from the files
 
 - **Firmware match:** pins and scaling follow AM32's stock `AT32DEV_F421` target. Changing any of these needs a custom target: PB4 signal, PA3 current at 20 mV/A, PA6 voltage at 11:1, PA0/PA4/PA5 back-EMF for A/B/C, PA1 back-EMF common, PA8/PA9/PA10 high sides C/B/A, PA7/PB0/PB1 low sides C/B/A.

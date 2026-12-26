@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 // Negotiated-congestion grid router for the JaisorEsc board.
 // Usage: node tools/route.js <pads.json from build-pcb.py> <placement.json> <layout.json out> [seconds] [seed]
 // Signals use F.Cu, In2 (outside the VM plane), In3, B.Cu and, in the control half only (x < 14), In4.

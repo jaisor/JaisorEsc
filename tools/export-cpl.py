@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 # Writes the JLCPCB placement file. Their zero angle differs per part, so each part's rotation is found by
 # laying the pads of JLCPCB's own library footprint (tools/jlc-footprints.json, from EasyEDA) over ours.
 # Run with KiCad's Python: python.exe tools/export-cpl.py <board.kicad_pcb> <jlc-footprints.json> <out.csv>

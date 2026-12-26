@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 # Builds the JaisorEsc board: footprints linked to their symbols, tracks and vias from
 # tools/layout.json, power pours, silkscreen and outline. 25 x 15 mm, 6 layers.
 # Run with KiCad's Python:

@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 # Solves the DC current flow through the board's real copper (poured zones, pads, tracks, vias) at a
 # given current and reports voltage drop, copper loss and peak current density per net.
 # Run with KiCad's Python: python.exe tools/check-current.py <JaisorEsc.kicad_pcb> [amps, default 50] [part, e.g. VM-A, GND-B, PH; default all]

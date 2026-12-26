@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 // Writes the project footprints into JaisorEsc.pretty.
 // Usage: node tools/gen-footprints.js [project dir, default: repo root]
 const fs = require("fs"), path = require("path"), crypto = require("crypto");

@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 // Moves one bottom test pad and reroutes only the named two-pin nets around it; all other copper stays fixed.
 // Usage: node tools/route-local.js <pads.json from build-pcb.py> <layout.json> <layout.json out> <ref> <x> <y> <net,net,...> [seconds]   (net names without the leading slash)
 // Plane stitching vias (/VM, GND) under the moved pad are dropped. Always run DRC and check-current.py afterwards.

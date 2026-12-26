@@ -128,3 +128,15 @@ In the images, generic models stand in for the MOSFETs and the shunt.
 ## Safety
 
 This is an experimental design, provided as is, with no warranty. It has no fuse and **no reverse-polarity protection**: connecting the battery backwards will destroy it. Take the prop off for all bench work.
+
+## License
+
+Copyright 2026 Jordan Marinov (JaisorGadgets).
+
+**Hardware:** the design (schematic, board, symbols, footprints) and its documentation, including the images, are licensed under the [CERN Open Hardware Licence Version 2 – Permissive](LICENSE) (CERN-OHL-P-2.0). You may redistribute and modify them, and make and sell products from them, under the terms of the licence. They are distributed WITHOUT ANY EXPRESS OR IMPLIED WARRANTY, INCLUDING OF MERCHANTABILITY, SATISFACTORY QUALITY AND FITNESS FOR A PARTICULAR PURPOSE. See section 5 of the licence for the disclaimer and limitation of liability.
+
+**Software:** the scripts in `tools/` are licensed under the [MIT License](tools/LICENSE).
+
+**Not covered:** the Jaisor Gadgets name and logo, including `tools/logo.json`. If you sell your own version of the board, replace them with your own. Symbols and footprints from KiCad's libraries stay under [KiCad's library licence](https://www.kicad.org/libraries/license/), which allows their use in any design. The AM32 firmware is a separate project with its own licence and isn't included here.
+
+Source location: https://github.com/jaisor/JaisorEsc

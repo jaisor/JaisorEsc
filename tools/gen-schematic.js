@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: MIT
 // Generates the JaisorEsc schematic for KiCad 10: a single-motor AM32 ESC, 3-6S, 50 A class.
 // Usage: node tools/gen-schematic.js [project dir, default: repo root]
 // WARNING: overwrites JaisorEsc.kicad_sch. Once you edit by hand in KiCad, stop using this.

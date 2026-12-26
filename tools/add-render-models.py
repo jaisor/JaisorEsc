@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: MIT
 # Adds stand-in 3D bodies to a scratch copy of the board, for the README renders only. KiCad has no model of
 # the MOSFET or the shunt, so a generic 3.3 x 3.3 mm VSON-8 and a plain 2512 resistor stand in for them.
 # Run with KiCad's Python on a COPY: python.exe tools/add-render-models.py <copy of JaisorEsc.kicad_pcb>
