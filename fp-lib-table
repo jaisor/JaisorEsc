@@ -1,0 +1,4 @@
+(fp_lib_table
+	(version 7)
+	(lib (name "JaisorEsc")(type "KiCad")(uri "${KIPRJMOD}/JaisorEsc.pretty")(options "")(descr "Project-specific footprints"))
+)
