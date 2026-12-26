@@ -28,6 +28,17 @@ Single-motor ESC for FPV drones: 3–6S, designed for 50 A, running [AM32](https
 
 ## Wiring
 
+Example: a quadcopter with four of these ESCs and a 6S battery.
+
+![Four JaisorEsc boards wired to a flight controller, a PDB, four motors and a 6S battery](docs/images/wiring-quad.svg)
+
+- **Power:** the battery feeds the power distribution board (PDB), which feeds each ESC's BAT + and BAT −. The PDB has to be rated for 25.2 V and for the current of all four motors together. The ESC has no 5 V output, so the flight controller needs its own supply.
+- **Signal:** run SIG and G from each ESC to the matching motor output on the flight controller. Telemetry comes back on the same signal wire, so no other wire is needed.
+- **Motor numbers and directions** are Betaflight's defaults. Check them against your flight controller's setup.
+- **First battery connection:** take the props off, check + and − on every ESC, and use a current-limited supply or a smoke stopper.
+
+### Battery and motor pads
+
 ![Top](docs/images/pcb-top.png)
 
 Top side, with the battery pads on the left:
@@ -46,15 +57,6 @@ Top side, with the battery pads on the left:
 - Insulate the leads and secure the can with heat-shrink, glue or a zip tie.
 
 The three motor wires can go in any order; swap any two to reverse the motor.
-
-### Example: quadcopter with a 6S battery
-
-![Four JaisorEsc boards wired to a flight controller, a PDB, four motors and a 6S battery](docs/images/wiring-quad.svg)
-
-- **Power:** the battery feeds the power distribution board (PDB), which feeds each ESC's BAT + and BAT −. The PDB has to be rated for 25.2 V and for the current of all four motors together. The ESC has no 5 V output, so the flight controller needs its own supply.
-- **Signal:** run SIG and G from each ESC to the matching motor output on the flight controller. Telemetry comes back on the same signal wire, so no other wire is needed.
-- **Motor numbers and directions** are Betaflight's defaults. Check them against your flight controller's setup.
-- **First battery connection:** take the props off, check + and − on every ESC, and use a current-limited supply or a smoke stopper.
 
 ### Signal and programming pads
 
