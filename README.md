@@ -62,9 +62,34 @@ The four small square pads are for programming:
 ## First power-up
 
 1. Check for a short between BAT + and BAT −.
-2. Use a current-limited bench supply, with no motor connected.
-3. Check for 3.3 V on TP4, then flash the AM32 bootloader and firmware over TP1 and TP2.
-4. Connect a motor without a prop, and keep the current limit low.
+2. Power the battery pads from a bench supply at about 12 V, limited to 100–200 mA, with no motor connected.
+3. Check for 3.3 V on TP4, then program the board as below.
+
+## Programming
+
+A blank board needs the AM32 bootloader once, through the test pads. After that, firmware goes in over the signal wire. These steps haven't been tried on a real board yet.
+
+You need:
+
+- An AT-Link programmer, such as the AT-Link-EZ. An ST-Link needs a version of OpenOCD that supports AT32 chips.
+- The bootloader, [`AM32_F421_BOOTLOADER_PB4_V20.hex`](https://github.com/am32-firmware/AM32-bootloader/releases/tag/v20.0.0). It must be the **PB4** version, because PB4 is the signal pin.
+- The firmware, `AM32_AT32DEV_F421_<version>.hex`, from the [AM32 releases](https://github.com/am32-firmware/AM32/releases). The board's pins and sensor scaling were checked against version 2.22.
+- A flight controller running Betaflight.
+
+**Bootloader, once per board:**
+
+1. Solder thin wires on the bottom side: TP1 to SWDIO, TP2 to SWCLK and G to GND. Leave the programmer's 3.3 V and 5 V outputs disconnected.
+2. Power the battery pads as in the first power-up, with no motor connected.
+3. In the AT-Link software, choose AT32F421 and connect. If it reports read protection, disable it, which erases the chip. If it won't connect, hold TP3 to G and release it as you click connect.
+4. Add the bootloader file, flash it and wait for the verify message. Power off and remove the wires.
+
+**Firmware, and later updates:**
+
+1. Connect SIG and G to a motor output and ground on the flight controller, plug its USB into the computer and power the ESC.
+2. Close Betaflight, open [am32.ca](https://am32.ca) in Chrome or Edge, and connect to the flight controller's port.
+3. Select the ESC. A new board may show "No EEprom", which is normal.
+4. Load the `AT32DEV_F421` file and flash it. If it still shows no settings, write the defaults.
+5. Connect a motor **without a prop** and spin it up gently from Betaflight's Motors tab, with the current limit still low.
 
 ## Schematic
 
