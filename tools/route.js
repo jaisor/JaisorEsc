@@ -1,12 +1,13 @@
 // SPDX-License-Identifier: MIT
 // Negotiated-congestion grid router for the JaisorEsc board.
 // Usage: node tools/route.js <pads.json from build-pcb.py> <placement.json> <layout.json out> [seconds] [seed]
-// Signals use F.Cu, In2 (outside the VM plane), In3, B.Cu and, in the control half only (x < 14), In4.
+// Signals use F.Cu, In2 (outside the VM plane), In3, B.Cu and, in the control half only (x < XC), In4.
 // In1 stays an unbroken GND plane everywhere; In4 is unbroken GND under the power stage.
 const fs = require("fs");
 const [, , padsFile, placeFile, outFile, secs = "60", seed = "1"] = process.argv;
 const { pads, zones, W, H } = JSON.parse(fs.readFileSync(padsFile));
 const G = 0.05, NX = Math.round(W / G) + 1, NY = Math.round(H / G) + 1, NL = NX * NY, LN = ["F", "2", "3", "B", "4"], NLAY = 5;
+const XC = 14.8, XF = 25.15, ROWS = [4.1, 9.4, 14.5]; // end of the control half, centre of the MOSFET column, its three rows
 const CLR = 0.16, VR = 0.175, EDGE = 0.25, WC = [0.16, 0.2, 0.4];
 let s0 = +seed * 7919 + 1; const rnd = () => { s0 = (s0 * 1103515245 + 12345) & 0x7fffffff; return s0 / 0x7fffffff; };
 const id = {}, names = []; const nid = (n) => (id[n] ??= (names.push(n), names.length));
@@ -42,10 +43,10 @@ for (let c = 0; c < NL; c++) {
   for (const [net, ls, , poly] of zones) {
     if (net === "GND" || !inPoly(x, y, poly)) continue;
     LN.forEach((L, l) => { if (!ls.includes(L)) return; const k = l * NL + c;
-      if (net === "/VBAT") mult[k] = 12; else if (net === "/VM") mult[k] = L === "2" ? (x < 14.4 ? 4 : 14) : L === "F" ? 2.5 : 1.2; else mult[k] = L === "F" || L === "B" ? 4 : 2; });
+      if (net === "/VBAT") mult[k] = 12; else if (net === "/VM") mult[k] = L === "2" ? (x < XC + 0.6 ? 4 : 14) : L === "F" ? 2.5 : 1.2; else mult[k] = L === "F" || L === "B" ? 4 : 2; });
   }
-  mult[4 * NL + c] = 1.5; if (x > 13.8) for (let k = 0; k < WC.length; k++) hard[k][4 * NL + c] = -1;
-  if (x > 14 && x < 20) mult[3 * NL + c] = Math.max(mult[3 * NL + c], 2.5);
+  mult[4 * NL + c] = 1.5; if (x > XC) for (let k = 0; k < WC.length; k++) hard[k][4 * NL + c] = -1;
+  if (x > XC && x < XF + 1) mult[3 * NL + c] = Math.max(mult[3 * NL + c], 2.5);
 }
 // ---------- soft occupancy ----------
 const cnt = WC.map(() => new Uint8Array(NL * NLAY)), vcnt = new Uint8Array(NL), hist = new Float32Array(NL * NLAY), vhist = new Float32Array(NL);
@@ -98,8 +99,11 @@ for (const [ph, h, l, j] of [["A", 1, 2, 6], ["B", 3, 4, 7], ["C", 5, 6, 8]]) {
   rep[net] = k;
 }
 rep.BATn = fillVias("GND", box("J2", 1)[0].box, 1.1); rep.RS = fillVias("/VM", box("RS1", 2)[0].box, 0.6);
-for (const c of [21, 22, 23, 25, 26, 27, 29, 30, 31]) { rep["C" + c] = fillVias("/VM", box("C" + c, 1)[0].box, 0.45, 0.19) + "/" + fillVias("GND", box("C" + c, 2)[0].box, 0.45, 0.19); }
+const slim = ([a, b, c, d]) => [(a + c) / 2 - 0.1, b, (a + c) / 2 + 0.1, d]; // one GND column per capacitor, or the VM plane gets walled off
+for (const c of [21, 22, 23, 25, 26, 27, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43]) { rep["C" + c] = fillVias("/VM", box("C" + c, 1)[0].box, 0.45, 0.19) + "/" + fillVias("GND", c % 4 === 3 && c < 32 ? box("C" + c, 2)[0].box : slim(box("C" + c, 2)[0].box), 0.45, 0.1); }
 for (const [r, p] of [["U3", 29], ["U5", 25], ["U2", 7]]) rep[r] = fillVias("GND", box(r, p)[0].box, r === "U2" ? 0.6 : 0.85);
+// ground vias along each low-side MOSFET, where its source current drops into the ground planes; the gate corner stays open
+rep.SRC = 0; for (const r of ROWS) for (const [dy, x1] of [[1.65, 26.6], [-1.65, 23.7]]) for (let x = 22.6; x < x1; x += 0.45) rep.SRC += tryVia("GND", x, r + dy, 0.43);
 const fixNet = {}; fixed.forEach(([n, c]) => (fixNet[n] ??= []).push(c));
 for (const [net, c0] of fixed) { const n = nid(net), x = cx(c0), y = cy(c0), b = [x, y, x, y];
   WC.forEach((w, k) => eachNear(b, CLR + VR + w / 2, (c) => { for (let l = 0; l < NLAY; l++) own(hard[k], l * NL + c, n); })); eachNear(b, CLR + 2 * VR, (c) => own(vhard, c, n)); }
@@ -228,7 +232,7 @@ const tracks = [], vias = fixed.map(([n, c]) => [n, +cx(c).toFixed(3), +cy(c).to
 for (const j of best.snap) { for (const [l, w, a, b] of j.segs) tracks.push([j.net, LN[l], w, [+cx(a).toFixed(3), +cy(a).toFixed(3)], [+cx(b).toFixed(3), +cy(b).toFixed(3)]]); for (const c of j.vias) vias.push([j.net, +cx(c).toFixed(3), +cy(c).toFixed(3)]); }
 tracks.push(["/VBAT", "F", 0.25, [+(rs1[2] - 0.3).toFixed(3), +cy(K1).toFixed(3)], [+cx(K1).toFixed(3), +cy(K1).toFixed(3)]], ["/VM", "F", 0.25, [+(rs2[0] + 0.3).toFixed(3), +cy(K2).toFixed(3)], [+cx(K2).toFixed(3), +cy(K2).toFixed(3)]]);
 let st1 = {};
-if (best.sc === 0) for (const [net, pitch, ok] of [["/VM", 0.7, (x, y) => inZone("/VM", "F", x, y) && inZone("/VM", "2", x, y) && x > 11.9], ["GND", 0.9, (x, y) => x < 19.8 && !(x > 14 && inZone("/VM", "F", x, y) && 0)]]) {
+if (best.sc === 0) for (const [net, pitch, ok] of [["/VM", 0.7, (x, y) => inZone("/VM", "F", x, y) && inZone("/VM", "2", x, y) && x > 11.9], ["GND", 0.7, (x, y) => x < XF + 0.85 && (x < XC || ROWS.every((r) => Math.abs(y - r) > 1.25))]]) {
   const n = nid(net);
   for (let y = 0.45; y <= H - 0.45; y += 0.15) for (let x = 0.45; x <= W - 0.45; x += 0.15) {
     const c = cell(x, y); if (!ok(x, y) || (vhard[c] !== 0 && vhard[c] !== n) || vcnt[c] || holes[c]) continue;

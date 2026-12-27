@@ -2,7 +2,7 @@
 # Solves the DC current flow through the board's real copper (poured zones, pads, tracks, vias) at a
 # given current and reports voltage drop, copper loss and peak current density per net.
 # Run with KiCad's Python: python.exe tools/check-current.py <JaisorEsc.kicad_pcb> [amps, default 50] [part, e.g. VM-A, GND-B, PH; default all]
-# Copper: 2 oz (70 um) on all six layers (INNER_OZ=1 for 1 oz inner layers), at about 90 C. Vias: 0.2 mm hole, 20 um plating.
+# Copper: 2 oz (70 um) on all six layers (set OUTER_OZ and INNER_OZ for other weights, BAR_MM for a strip on the bar pad), at about 90 C. Vias: 0.2 mm hole, 20 um plating.
 import os
 import sys
 
@@ -14,13 +14,16 @@ G = 0.1  # mm
 RHO = 1.72e-8 * (1 + 0.0039 * 70)
 LAYERS = [pcbnew.F_Cu, pcbnew.In1_Cu, pcbnew.In2_Cu, pcbnew.In3_Cu, pcbnew.In4_Cu, pcbnew.B_Cu]
 INNER = 35e-6 * float(os.environ.get("INNER_OZ", "2"))
-T = [70e-6] + [INNER] * 4 + [70e-6]
+OUTER = 35e-6 * float(os.environ.get("OUTER_OZ", "2"))
+T = [OUTER] + [INNER] * 4 + [OUTER]
 GAP = [0.2e-3, 0.4e-3, 0.4e-3, 0.4e-3, 0.2e-3]
 SS = 4  # supersampling when rasterizing
 
 board = pcbnew.LoadBoard(sys.argv[1])
 AMPS = float(sys.argv[2]) if len(sys.argv) > 2 else 50.0
-NX, NY = 250, 150
+edge = board.GetBoardEdgesBoundingBox()
+NX, NY = round(pcbnew.ToMM(edge.GetWidth()) / G), round(pcbnew.ToMM(edge.GetHeight()) / G)
+BAR = 1e-3 * float(os.environ.get("BAR_MM", "0"))  # thickness of a copper strip soldered to the bar pad J11; 0 = none
 
 
 def raster(draw_fn):
@@ -70,6 +73,10 @@ def solve(name, net, src, snk):
     cov = np.array(cov)
     cov[cov < 0.3] = 0
     sheet = np.array(T)[:, None, None] / RHO * cov
+    for ref in ("J11",):
+        fp = board.FindFootprintByReference(ref)
+        if BAR and fp and any(p.GetNetname() == net for p in fp.Pads()):
+            sheet[0] += BAR / RHO * pads_mask([(ref, "1")], LAYERS[0]) * (cov[0] > 0)
     hm = lambda a, b: np.where((a > 0) & (b > 0), 2 * a * b / np.maximum(a + b, 1e-30), 0)
     gx, gy = hm(sheet[:, :, 1:], sheet[:, :, :-1]), hm(sheet[:, 1:, :], sheet[:, :-1, :])
     gz = np.zeros((5, NY, NX))

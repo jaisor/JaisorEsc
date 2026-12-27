@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: MIT
 # Builds the JaisorEsc board: footprints linked to their symbols, tracks and vias from
-# tools/layout.json, power pours, silkscreen and outline. 25 x 15 mm, 6 layers.
+# tools/layout.json, power pours, silkscreen and outline. 32 x 16.7 mm, 6 layers.
 # Run with KiCad's Python:
 #   "C:\Program Files\KiCad\10.0\bin\python.exe" tools/build-pcb.py <netlist.xml> <layout.json> <output dir> [pads.json]
 # Netlist: kicad-cli sch export netlist --format kicadxml -o net.xml JaisorEsc.kicad_sch
@@ -20,7 +20,7 @@ import pcbnew
 FPDIR = "C:/Program Files/KiCad/10.0/share/kicad/footprints"
 NAME = "JaisorEsc"
 ORIGIN = (100.0, 100.0)
-W, H = 25.0, 15.0
+W, H = 32.0, 16.7
 CORNER = 0.3
 EDGE = 0.25  # copper to board edge
 CLEAR = 0.16
@@ -36,13 +36,13 @@ def rect(a, b, c, d):
 # (net, layers, priority, polygon)
 ZONES = [
     ("GND", "F1234B", 0, rect(L, T, R, D)),
-    ("/VBAT", "F", 3, [(L, T), (6.6, T), (6.6, 3.95), (4.85, 3.95), (4.85, 7.25), (L, 7.25)]),
-    ("/VM", "F", 2, [(10.0, T), (18.05, T), (18.05, D), (11.3, D), (11.3, 11.9), (13.3, 11.9), (13.3, 4.0), (10.0, 4.0)]),
-    ("/VM", "2", 2, [(10.0, T), (18.05, T), (18.05, D), (10.6, D), (10.6, 3.9), (10.0, 3.9)]),
-    ("/VM", "3", 1, [(12.2, T), (18.05, T), (18.05, D), (12.2, D)]),
+    ("/VBAT", "F", 3, [(L, T), (6.6, T), (6.6, 3.95), (4.85, 3.95), (4.85, 7.9), (L, 7.9)]),
+    ("/VM", "F", 2, [(10.0, T), (24.25, T), (24.25, 15.9), (14.85, 15.9), (14.85, 4.0), (10.0, 4.0)]),
+    ("/VM", "2", 2, [(10.0, T), (24.25, T), (24.25, D), (10.6, D), (10.6, 3.9), (10.0, 3.9)]),
+    ("/VM", "3", 1, [(12.2, T), (24.25, T), (24.25, D), (12.2, D)]),
 ]
-for net, y1, y2 in (("/PHASE_C", T, 4.94), ("/PHASE_B", 5.14, 9.89), ("/PHASE_A", 10.09, D)):
-    ZONES += [(net, "F", 2, rect(18.25, y1, R, y2)), (net, "23", 2, rect(18.35, y1, R, y2)), (net, "B", 2, rect(19.95, y1, R, y2))]
+for net, y1, y2 in (("/PHASE_C", T, 5.6), ("/PHASE_B", 5.8, 11.0), ("/PHASE_A", 11.2, D)):
+    ZONES += [(net, "F", 2, rect(24.45, y1, R, y2)), (net, "23", 2, rect(24.55, y1, R, y2)), (net, "B", 2, rect(26.15, y1, R, y2))]
 
 
 def mm(v):
@@ -104,6 +104,22 @@ def outline(board):
     for a, m, b in [((0, c), (k, k), (c, 0)), ((W - c, 0), (W - k, k), (W, c)), ((W, H - c), (W - k, H - k), (W - c, H)), ((c, H), (k, H - k), (0, H - c))]:
         s = pcbnew.PCB_SHAPE(board, pcbnew.SHAPE_T_ARC)
         s.SetArcGeometry(pt(*a), pt(*m), pt(*b)); s.SetLayer(pcbnew.Edge_Cuts); s.SetWidth(mm(0.05)); board.Add(s)
+
+
+def set_stackup(path):  # pcbnew's Python can't set this, so write it into the saved file: 1.6 mm, 2 oz on all six layers
+    cu, mask = 0.07, 0.01
+    core = round((1.6 - 6 * cu - 2 * mask) / 5, 4)  # generic, evenly spaced; the board house uses its own stack
+    names = ["F.Cu", "In1.Cu", "In2.Cu", "In3.Cu", "In4.Cu", "B.Cu"]
+    rows = ['(layer "F.SilkS" (type "Top Silk Screen"))', '(layer "F.Paste" (type "Top Solder Paste"))', f'(layer "F.Mask" (type "Top Solder Mask") (thickness {mask}))']
+    for i, n in enumerate(names):
+        rows.append(f'(layer "{n}" (type "copper") (thickness {cu}))')
+        if i < 5:
+            rows.append(f'(layer "dielectric {i + 1}" (type "{"core" if i % 2 else "prepreg"}") (thickness {core}) (material "FR4") (epsilon_r 4.5) (loss_tangent 0.02))')
+    rows += [f'(layer "B.Mask" (type "Bottom Solder Mask") (thickness {mask}))', '(layer "B.Paste" (type "Bottom Solder Paste"))', '(layer "B.SilkS" (type "Bottom Silk Screen"))', '(copper_finish "ENIG")', "(dielectric_constraints no)"]
+    s = open(path, encoding="utf8", newline="").read()
+    if "(stackup" in s or s.count("(setup") != 1:
+        sys.exit("unexpected setup section")
+    open(path, "w", encoding="utf8", newline="").write(s.replace("(setup", "(setup\n\t\t(stackup\n\t\t\t" + "\n\t\t\t".join(rows) + "\n\t\t)", 1))
 
 
 def main():
@@ -222,6 +238,7 @@ def main():
     outline(board)
     pcbnew.ZONE_FILLER(board).Fill(board.Zones())
     pcbnew.SaveBoard(path, board)
+    set_stackup(path)
     print(f"{len(fps)} footprints, {len(lay['tracks'])} track segments, {len(lay['vias'])} vias")
 
 

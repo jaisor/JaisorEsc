@@ -23,11 +23,11 @@ const arms = [
   { n: 1, sx: 1, sy: 1, name: "rear right", cw: true }, { n: 2, sx: 1, sy: -1, name: "front right", cw: false },
   { n: 3, sx: -1, sy: 1, name: "rear left", cw: false }, { n: 4, sx: -1, sy: -1, name: "front left", cw: true },
 ];
-const DX = 570, DY = 370, L = Math.hypot(DX, DY), ESC = 412;
+const DX = 570, DY = 370, L = Math.hypot(DX, DY), ESC = 425, BL = 32, BW = 16.7; // BL, BW: board size in mm
 for (const a of arms) {
   a.u = [(a.sx * DX) / L, (a.sy * DY) / L]; a.ang = Math.atan2(a.u[1], a.u[0]); a.m = [CX + a.sx * DX, CY + a.sy * DY]; a.e = [CX + a.u[0] * ESC, CY + a.u[1] * ESC];
   a.at = (x, y) => [a.e[0] + Math.cos(a.ang) * x - Math.sin(a.ang) * y, a.e[1] + Math.sin(a.ang) * x + Math.cos(a.ang) * y]; // local px, x outwards
-  a.mm = (x, y) => a.at((x - 12.5) * K, (y - 7.5) * K);
+  a.mm = (x, y) => a.at((x - BL / 2) * K, (y - BW / 2) * K);
   a.in = [-a.u[0], -a.u[1]];
 }
 
@@ -53,31 +53,32 @@ const pdPad = (a, pos) => [PD[0] + a.sx * (pw - 15), PD[1] + (a.sy < 0 ? -42 : 3
 
 // signal wires go under everything: SIG and G are on the ESC's underside, and the wires come out on the side facing forward
 for (const a of arms) for (const [k, x, c] of [[0, 3.4, C.sig], [1, 1.2, C.gnd]]) {
-  const y = a.sx > 0 ? 0 : 15, out = a.sx > 0 ? -1 : 1, n = [-Math.sin(a.ang) * out, Math.cos(a.ang) * out];
-  add(wire(fcPad(a, k), [a.sx, 0], a.mm(x, y + out * 0.4), n, c, 4.5, a.sy < 0 ? 0.45 : 0.4, a.mm(x, 7.5 + out * 4)));
+  const y = a.sx > 0 ? 0 : BW, out = a.sx > 0 ? -1 : 1, n = [-Math.sin(a.ang) * out, Math.cos(a.ang) * out];
+  add(wire(fcPad(a, k), [a.sx, 0], a.mm(x, y + out * 0.4), n, c, 4.5, a.sy < 0 ? 0.45 : 0.4, a.mm(x, BW / 2 + out * 4)));
 }
 // battery wires run straight past the capacitor, then to the PDB
-for (const a of arms) for (const pos of [0, 1]) { const y = pos ? -37 : 37; add(wire(pdPad(a, pos), [a.sx, 0], a.at(-178, y), a.in, pos ? C.pos : C.neg, 9, a.sy < 0 ? 0.5 : 0.35, a.at(-84, y))); }
+for (const a of arms) for (const pos of [0, 1]) { const y = pos ? -37 : 37; add(wire(pdPad(a, pos), [a.sx, 0], a.at(-205, y), a.in, pos ? C.pos : C.neg, 9, a.sy < 0 ? 0.5 : 0.35, a.at(-111, y))); }
 // motor wires
-for (const a of arms) for (const y of [2.55, 7.5, 12.45]) add(wire(a.mm(23, y), a.u, [a.m[0] - a.u[0] * 50 - a.u[1] * (y - 7.5) * 4.6 , a.m[1] - a.u[1] * 50 + a.u[0] * (y - 7.5) * 4.6], a.in, C.ph, 8, 0.3));
+for (const a of arms) for (const y of [2.85, 8.4, 13.95]) add(wire(a.mm(30, y), a.u, [a.m[0] - a.u[0] * 50 - a.u[1] * (y - BW / 2) * 4.1 , a.m[1] - a.u[1] * 50 + a.u[0] * (y - BW / 2) * 4.1], a.in, C.ph, 8, 0.3));
 
 // ESCs, seen from the top
 for (const a of arms) {
   const g = [], R = (x, y, w, h, c, r = 2) => g.push(rect(x * K, y * K, w * K, h * K, c, r));
-  R(0, 0, 25, 15, C.pcb, 5); R(0.3, 0.4, 4.2, 6.7, C.gold, 5); R(0.3, 7.9, 4.2, 6.7, C.gold, 5);
-  for (const y of [0.4, 5.35, 10.3]) R(21.05, y, 3.75, 4.3, C.gold, 5);
-  R(4.8, 0.4, 7, 3.4, "#cbd5e1", 1); R(5.7, 0.4, 5.2, 3.4, "#111827", 1); R(9.7, 4.9, 4, 4, "#1f2937"); R(5.2, 5.1, 2.8, 1.9, "#1f2937");
-  for (const y of [0.9, 5.5, 10.2]) { R(14.8, y, 1.6, 3.6, "#a97155"); R(17.3, y + 1, 3.2, 3.2, "#1f2937"); }
-  g.push(`<g transform="translate(${4.9 * K} ${11.6 * K}) scale(0.26)" fill="#fff"><path d="M9.97 30.35 20.59 11.96 15.76 3.59 0 30.89 15.46 57.67 20.6 48.76zM92.16 57.67 107.6 30.89 91.85 3.59 87.02 11.96 97.64 30.35 87 48.76z"/><path fill-rule="evenodd" d="M71.36 0H36.3L18.8 30.35 36.3 60.7H71.36L88.9 30.35zM66.1 51.6H41.57L29.3 30.35 41.57 9.1H66.1L78.37 30.35z"/><path d="M53.84 16.33H67.86V44.37H39.82V30.35H46.83V37.36H60.85V23.34H53.84z"/></g>`);
-  add(`<g transform="translate(${f(a.e[0])} ${f(a.e[1])}) rotate(${f((a.ang * 180) / Math.PI)}) translate(${-12.5 * K} ${-7.5 * K})">${g.join("")}</g>`);
-  add(text(...((p) => [p[0], p[1] + 10])(a.mm(2.4, 3.75)), "+", 30, { b: 1 })); add(text(...((p) => [p[0], p[1] + 9])(a.mm(2.4, 11.25)), "−", 30, { b: 1 }));
+  R(0, 0, BL, BW, C.pcb, 5); R(0.3, 0.35, 4.2, 7.4, C.gold, 5); R(0.3, 8.95, 4.2, 7.4, C.gold, 5);
+  for (const y of [0.45, 6, 11.55]) R(28.05, y, 3.7, 4.8, C.gold, 5);
+  R(14.9, 0.45, 1.3, 15.3, C.gold, 1); R(12.2, 0.45, 2.75, 2.4, C.gold, 1);
+  R(4.8, 0.4, 7, 3.4, "#cbd5e1", 1); R(5.7, 0.4, 5.2, 3.4, "#111827", 1); R(9.7, 4.85, 4, 4, "#1f2937"); R(5.2, 5.4, 2.8, 1.6, "#1f2937"); R(12.7, 10, 1, 0.5, "#ef4444", 1); R(12.7, 11.05, 1, 0.5, "#22c55e", 1);
+  for (const y of [4.1, 9.4, 14.5]) { for (const x of [16.55, 18.85, 21.15]) R(x, y - 2.7, 1.6, 3.3, "#a97155", 1); R(23.5, y - 1.65, 3.3, 3.3, "#1f2937"); }
+  g.push(`<g transform="translate(${5 * K} ${12.6 * K}) scale(0.26)" fill="#fff"><path d="M9.97 30.35 20.59 11.96 15.76 3.59 0 30.89 15.46 57.67 20.6 48.76zM92.16 57.67 107.6 30.89 91.85 3.59 87.02 11.96 97.64 30.35 87 48.76z"/><path fill-rule="evenodd" d="M71.36 0H36.3L18.8 30.35 36.3 60.7H71.36L88.9 30.35zM66.1 51.6H41.57L29.3 30.35 41.57 9.1H66.1L78.37 30.35z"/><path d="M53.84 16.33H67.86V44.37H39.82V30.35H46.83V37.36H60.85V23.34H53.84z"/></g>`);
+  add(`<g transform="translate(${f(a.e[0])} ${f(a.e[1])}) rotate(${f((a.ang * 180) / Math.PI)}) translate(${(-BL / 2) * K} ${(-BW / 2) * K})">${g.join("")}</g>`);
+  add(text(...((p) => [p[0], p[1] + 10])(a.mm(2.4, 4.05)), "+", 30, { b: 1 })); add(text(...((p) => [p[0], p[1] + 9])(a.mm(2.4, 12.65)), "−", 30, { b: 1 }));
   // capacitor across the battery pads
-  const c = a.at(-150, 0), r = 21;
-  add(wire(a.at(-131, -8), a.u, a.mm(0.9, 5.4), a.in, C.pos, 4, 0.3)); add(wire(a.at(-131, 8), a.u, a.mm(0.9, 9.6), a.in, C.neg, 4, 0.3));
+  const c = a.at(-177, 0), r = 21;
+  add(wire(a.at(-158, -8), a.u, a.mm(0.9, 6), a.in, C.pos, 4, 0.3)); add(wire(a.at(-158, 8), a.u, a.mm(0.9, 10.7), a.in, C.neg, 4, 0.3));
   add(circ(...c, r, "#334155", 'stroke="#0f172a" stroke-width="2"'));
   const s = a.ang + (Math.PI / 2), q = (t) => [c[0] + r * Math.cos(t), c[1] + r * Math.sin(t)], q1 = q(s - 0.75), q2 = q(s + 0.75);
   add(`<path d="M${f(q1[0])} ${f(q1[1])}A${r} ${r} 0 0 1 ${f(q2[0])} ${f(q2[1])}z" fill="#e2e8f0"/>`);
-  const lp = a.at(8, a.sy * a.sx * 88); add(text(lp[0], lp[1] + 7, `ESC ${a.n}`, 22, { b: 1 }));
+  const lp = a.at(8, a.sy * a.sx * 94); add(text(lp[0], lp[1] + 7, `ESC ${a.n}`, 22, { b: 1 }));
 }
 // motors
 for (const a of arms) {

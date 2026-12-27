@@ -191,16 +191,16 @@
 				(name "PB3" (effects (font (size 1.27 1.27))))
 				(number "24" (effects (font (size 1.27 1.27))))
 			)
-			(pin bidirectional line
+			(pin output line
 				(at 17.78 -22.86 180)
 				(length 2.54)
-				(name "PB5" (effects (font (size 1.27 1.27))))
+				(name "PB5/LED_G" (effects (font (size 1.27 1.27))))
 				(number "26" (effects (font (size 1.27 1.27))))
 			)
-			(pin bidirectional line
+			(pin output line
 				(at -17.78 -15.24 0)
 				(length 2.54)
-				(name "PB7" (effects (font (size 1.27 1.27))))
+				(name "PB7/LED_R" (effects (font (size 1.27 1.27))))
 				(number "28" (effects (font (size 1.27 1.27))))
 			)
 			(pin power_in line

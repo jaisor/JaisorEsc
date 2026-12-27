@@ -109,7 +109,7 @@ const OWN = {
     mR("20", "PA10/AH", "output", 22.86), mR("19", "PA9/BH", "output", 20.32), mR("18", "PA8/CH", "output", 17.78),
     mR("15", "PB1/AL", "output", 12.7), mR("14", "PB0/BL", "output", 10.16), mR("13", "PA7/CL", "output", 7.62),
     mR("6", "PA0/BEMF_A", "input", 2.54), mR("10", "PA4/BEMF_B", "input", 0), mR("11", "PA5/BEMF_C", "input", -2.54), mR("7", "PA1/BEMF_COM", "input", -5.08),
-    mR("2", "PF0", "bidirectional", -10.16), mR("3", "PF1", "bidirectional", -12.7), mR("8", "PA2", "bidirectional", -15.24), mR("23", "PA15", "bidirectional", -17.78), mR("24", "PB3", "bidirectional", -20.32), mR("26", "PB5", "bidirectional", -22.86), mL("28", "PB7", "bidirectional", -15.24),
+    mR("2", "PF0", "bidirectional", -10.16), mR("3", "PF1", "bidirectional", -12.7), mR("8", "PA2", "bidirectional", -15.24), mR("23", "PA15", "bidirectional", -17.78), mR("24", "PB3", "bidirectional", -20.32), mR("26", "PB5/LED_G", "output", -22.86), mL("28", "PB7/LED_R", "output", -15.24),
     mB("16", "VSS", "power_in", -2.54), mB("29", "EP", "passive", 2.54),
   ]),
   NSG2065Q: ic("NSG2065Q", 10.16, 27.94, {
@@ -186,7 +186,7 @@ const FP = {
   r: "Resistor_SMD:R_0402_1005Metric", r2: "Resistor_SMD:R_0201_0603Metric", sh: "JaisorEsc:R_Shunt_2512_Yezhan_ASR",
   c4: "Capacitor_SMD:C_0402_1005Metric", c2: "Capacitor_SMD:C_0201_0603Metric", c6: "Capacitor_SMD:C_0603_1608Metric", c8: "Capacitor_SMD:C_0805_2012Metric",
   c12: "Capacitor_SMD:C_1206_3216Metric",
-  pad: "JaisorEsc:Pad_Battery_4.2x6.7mm", padM: "JaisorEsc:Pad_Motor_3.75x4.3mm", padS: "JaisorEsc:Pad_1.5x1.9mm", tp: "JaisorEsc:TestPad_0.9x0.9mm", tpP: "JaisorEsc:TestPad_1.4x1.9mm",
+  pad: "JaisorEsc:Pad_Battery_4.2x7.4mm", padM: "JaisorEsc:Pad_Motor_3.75x4.8mm", padS: "JaisorEsc:Pad_1.5x1.9mm", bar: "JaisorEsc:Pad_Bar_VM", led: "LED_SMD:LED_0402_1005Metric", tp: "JaisorEsc:TestPad_0.9x0.9mm", tpP: "JaisorEsc:TestPad_1.4x1.9mm",
 };
 const n = { R: 0, C: 0, TP: 0 };
 const res = (v, at, o = {}) => byPin("R" + ++n.R, "Device:R", "1", at, { value: v, fp: FP.r, ...o });
@@ -261,7 +261,8 @@ box(210.82, 63.5, 410.21, 139.7, "4. MCU  AM32 target AT32DEV_F421");
   l("5", "VDDA"); l("4", "NRST"); gnd(wire(U.pin("1"), off(U.pin("1"), -2.54), off(U.pin("1"), -2.54, 2.54))); l("25", "DSHOT"); l("21", "SWDIO"); l("22", "SWCLK"); l("9", "CURR"); l("12", "VSENSE");
   pwr("+3V3", wire(U.pin("17"), off(U.pin("17"), -5.08)));
   g("20", "AH"); g("19", "BH"); g("18", "CH"); g("15", "AL"); g("14", "BL"); g("13", "CL"); g("6", "BEMF_A"); g("10", "BEMF_B"); g("11", "BEMF_C"); g("7", "BEMF_COM");
-  for (const p of ["27", "2", "3", "8", "23", "24", "26", "28"]) nc(U.pin(p));
+  l("28", "LED_R"); g("26", "LED_G");
+  for (const p of ["27", "2", "3", "8", "23", "24"]) nc(U.pin(p));
   wire(U.pin("16"), U.pin("29")); gnd(U.pin("16"));
   // decoupling, filtered VDDA, reset, boot
   const y = 78.74, a = capG("1u 10V X7R", P(218.44, y)), b = capG("100n", P(236.22, y), { fp: FP.c2 });
@@ -347,7 +348,32 @@ PH.forEach((h, i) => {
   wire(P(X + 2.54, cy), ...cs3.map((c) => c.pin("1"))); cs3.forEach((c) => gnd(c.pin("2")));
 });
 
-text(12.7, 255.27, [
+// ---------- 9. status LEDs ----------
+const Y9 = 257.81, Y9b = 302.26, YR = 271.78;
+box(10.16, Y9, 104.14, Y9b, "9. STATUS LEDS");
+[["LED_R", "470", "RED", "XL-1005SURC", "top"], ["LED_G", "220", "GREEN", "XL-1005UGC", "top"], ["LED_R", "470", "RED", "XL-1005SURC", "bottom"], ["LED_G", "220", "GREEN", "XL-1005UGC", "bottom"]].forEach(([net, v, colour, mpn, side], i) => {
+  const a = P(20.32 + i * 20.32, YR - 2.54), q = res(v, a, { fp: FP.r2 }); pwr("+3V3", a);
+  const d = byPin("D" + (3 + i), "Device:LED", "2", q.pin("2"), { rot: 90, value: colour, fp: FP.led, mpn, desc: `Status LED, ${colour === "RED" ? "red after power-up" : "green once armed"}. Needs AM32 built with USE_RGB_LED` });
+  lab(net, wire(d.pin("1"), off(d.pin("1"), 0, 2.54)), 270);
+});
+
+// ---------- 10. more bridge ceramics ----------
+box(109.22, Y9, 336.55, Y9b, "10. MORE BRIDGE CERAMICS  four per phase, beside the FETs");
+{
+  const top = [];
+  for (let i = 0; i < 12; i++) { const c = capG("10u 50V X7R", P(119.38 + i * 17.78, YR), { fp: FP.c12, mpn: "CL31B106KBHNNNE" }); top.push(c.pin("1")); }
+  wire(...top); wire(top[0], off(top[0], -5.08)); lab("VM", off(top[0], -5.08));
+  PH.forEach((h, i) => text(119.38 + i * 71.12, 294.64, `Half bridge ${h}`));
+}
+
+// ---------- 11. copper bars ----------
+box(341.63, Y9, 410.21, Y9b, "11. COPPER BAR");
+{
+  const a = pad("J11", "VM_BAR", P(358.14, YR), { mirror: true, fp: FP.bar }); wire(a.pin("1"), off(a.pin("1"), 7.62)); lab("VM", off(a.pin("1"), 7.62));
+  text(345.44, 281.94, "Bare pad from the shunt past all three\\nphases. Solder a copper strip along it\\nto carry more current. Optional.");
+}
+
+text(12.7, 304.8, [
   "NOTES",
   "1. Target 50 A WITH prop airflow. Each FET is rated 205 A at a 25 C case but 31 A on a bare PCB in still air. Verify thermally on the real board.",
   "2. C1 is required. Solder it across BAT+ / BAT- on the ESC with the shortest possible leads, not at the battery. Do not fly without it.",
@@ -358,6 +384,7 @@ text(12.7, 255.27, [
   "7. Pins match the stock AM32 AT32DEV_F421 target. RPM, current, voltage and temperature return over DShot on the SIG pad.",
   "8. +10V = 0.8 V x (1 + 100k/8.66k) = 10.04 V. Falls to about 9.5 V at 9.9 V input; the driver needs 8 V minimum, so no 2S.",
   "9. Keep BEMF, CURR, VSENSE and VDDA away from phase copper.",
+  "10. LEDs are active low: red PB7, green PB5, as on AM32's KIWI80A target. Stock AT32DEV_F421 leaves them off; a target with USE_RGB_LED turns them on.",
 ].join("\\n"));
 
 // ---------- junctions: any point where 3+ wire ends / pins meet, or an end lands mid-wire ----------
@@ -381,7 +408,7 @@ const prop = (nm, v, x, y, hide, just, ang = 0) => `\t\t(property "${nm}" "${v}"
 const R201 = "R_0201_0603Metric", R402 = "R_0402_1005Metric", C201 = "C_0201_0603Metric", C402 = "C_0402_1005Metric";
 const BUY = {
   [`10|${R201}`]: ["0201WMF100JTEE", "C270817"], [`220|${R201}`]: ["0201WMF2200TEE", "C270356"], [`1k|${R201}`]: ["0201WMF1001TEE", "C270365"],
-  [`1k 1%|${R201}`]: ["0201WMF1001TEE", "C270365"], [`10k 1%|${R201}`]: ["0201WMF1002TEE", "C473048"], [`8.66k 1%|${R201}`]: ["0201WMF8661TEE", "C474123"],
+  [`1k 1%|${R201}`]: ["0201WMF1001TEE", "C270365"], [`10k 1%|${R201}`]: ["0201WMF1002TEE", "C473048"], [`470|${R201}`]: ["0201WMF4700TEE", "C473464"], "RED|LED_0402_1005Metric": ["XL-1005SURC", "C25503345"], "GREEN|LED_0402_1005Metric": ["XL-1005UGC", "C965793"], [`8.66k 1%|${R201}`]: ["0201WMF8661TEE", "C474123"],
   [`100k 1%|${R201}`]: ["0201WMF1003TEE", "C270364"], [`10|${R402}`]: ["0402WGF100JTCE", "C25077"], [`10k 1%|${R402}`]: ["0402WGF1002TCE", "C25744"],
   [`100k|${R402}`]: ["0402WGF1003TCE", "C25741"], [`100k 1%|${R402}`]: ["0402WGF1003TCE", "C25741"], [`2.2 0.2W|${R402}`]: ["RCS04022R20FKED", "C1881139"],
   [`100n|${C201}`]: ["GRM033Z71C104KE14D", "C668346"], [`100n 25V|${C402}`]: ["CL05B104KB54PNC", "C307331"], [`100n 50V|${C402}`]: ["CL05B104KB54PNC", "C307331"],
@@ -397,7 +424,7 @@ const BUY = {
 function emit(p) {
   const { x, y, o } = p, lv = (k) => (p.sym.text.match(new RegExp(`\\(property "${k}" "((?:[^"\\\\]|\\\\.)*)"`)) || [])[1] || "";
   let ra, va, j = "left";
-  const horizSym = /^(Diode:|Device:D_)/.test(p.id), horiz = horizSym ? p.rot % 180 === 0 : p.rot % 180 !== 0;
+  const horizSym = /^(Diode:|Device:(D_|LED))/.test(p.id), horiz = horizSym ? p.rot % 180 === 0 : p.rot % 180 !== 0;
   if (o.power) { j = ""; ra = [x, y]; va = [x, y + (o.value === "GND" ? 3.81 : -3.81)]; }
   else if (o.fieldsAt) { ra = [x + o.fieldsAt[0], y + o.fieldsAt[1]]; va = [ra[0], ra[1] + 2.54]; }
   else if (p.id.startsWith(NAME + ":")) { const m = p.sym.text.match(/\(start ([-\d.]+) ([-\d.]+)\)/); ra = [x + +m[1], y - +m[2] - 1.27]; va = [ra[0] + 7.62, ra[1]]; }
@@ -408,6 +435,7 @@ function emit(p) {
   else if (o.labelLeft) { j = "right"; ra = [x - 2.54, y - 1.27]; va = [x - 2.54, y + 1.27]; }
   else { ra = [x + 2.54, y - 1.27]; va = [x + 2.54, y + 1.27]; }
   if (o.valueBelow) va = [x - 1.27, y + 8.89];
+  if (p.id === "Device:LED") { ra[0] += 1.27; va[0] += 1.27; if (p.rot === 90) j = "right"; } // KiCad flips the text of a symbol turned 90 degrees
   if (o.mirror && j) j = j === "left" ? "right" : "left";
   const ang = p.rot % 180 ? 90 : 0;
   const pr = [prop("Reference", p.ref, ...ra, o.power, j, ang), prop("Value", esc(o.value), ...va, o.value === "PWR_FLAG", j, ang),
@@ -419,7 +447,7 @@ function emit(p) {
 }
 const JU = { 0: "left bottom", 90: "left bottom", 180: "right bottom", 270: "right bottom" };
 fs.writeFileSync(path.join(PROJ, NAME + ".kicad_sch"), [
-  `(kicad_sch\n\t(version 20260306)\n\t(generator "eeschema")\n\t(generator_version "10.0")\n\t(uuid "${sheet}")\n\t(paper "A3")\n\t(title_block\n\t\t(title "JaisorEsc - single-motor AM32 ESC, 3-6S, 50 A")\n\t\t(date "2026-12-26")\n\t\t(rev "0.1")\n\t\t(company "JaisorGadgets")\n\t\t(comment 1 "Unbuilt draft: review and bench-test before use")\n\t)\n\t(lib_symbols\n${Object.values(SYMS).map((s) => "\t\t" + s.text.replace(/\n/g, "\n\t")).join("\n")}\n\t)`,
+  `(kicad_sch\n\t(version 20260306)\n\t(generator "eeschema")\n\t(generator_version "10.0")\n\t(uuid "${sheet}")\n\t(paper "User" 420 342.9)\n\t(title_block\n\t\t(title "JaisorEsc - single-motor AM32 ESC, 3-6S, 50 A")\n\t\t(date "2026-12-26")\n\t\t(rev "0.1")\n\t\t(company "JaisorGadgets")\n\t\t(comment 1 "Unbuilt draft: review and bench-test before use")\n\t)\n\t(lib_symbols\n${Object.values(SYMS).map((s) => "\t\t" + s.text.replace(/\n/g, "\n\t")).join("\n")}\n\t)`,
   ...BOXES.map(([a, b, c, d]) => `\t(rectangle\n\t\t(start ${a} ${b})\n\t\t(end ${c} ${d})\n\t\t(stroke (width 0) (type dash))\n\t\t(fill (type none))\n\t\t(uuid "${uuid(`box/${a},${b}`)}")\n\t)`),
   ...JUNCTIONS.map((q) => `\t(junction\n\t\t(at ${q.x} ${q.y})\n\t\t(diameter 0)\n\t\t(color 0 0 0 0)\n\t\t(uuid "${uuid("junction/" + key(q))}")\n\t)`),
   ...NCS.map((q) => `\t(no_connect\n\t\t(at ${q.x} ${q.y})\n\t\t(uuid "${uuid("nc/" + key(q))}")\n\t)`),
